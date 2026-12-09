@@ -10,8 +10,8 @@ LightingDataAsset:
   m_Scene: {fileID: 102900000, guid: eb2730c77954d5e4faf271146cfc4dc6, type: 3}
   m_Lightmaps:
   - serializedVersion: 2
-    m_Lightmap: {fileID: 2800000, guid: 9823b05e2d2c7eb4f912b4ea46ce608e, type: 2}
-    m_DirLightmap: {fileID: 2800000, guid: ea60434848f867f4c9c1b4566267f5ae, type: 2}
+    m_Lightmap: {fileID: 2800000, guid: 9823b05e2d2c7eb4f912b4ea46ce608e, type: 3}
+    m_DirLightmap: {fileID: 2800000, guid: ea60434848f867f4c9c1b4566267f5ae, type: 3}
     m_ShadowMask: {fileID: 0}
   m_LightmapsCacheFiles: []
   m_LightProbes: {fileID: 25800000, guid: 8d96a9eaa1f5a0a469865c01fc1664d5, type: 2}
