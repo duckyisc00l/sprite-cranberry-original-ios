@@ -1,0 +1,400 @@
+    starting compilation...
+    finished in 12.88 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 564 variants (51.34s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/Splatmap/Standard-Base" pass "DEFERRED" (vp)
+    90 / 90 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 1.68 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 90 variants (6.60s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/Splatmap/Standard-Base" pass "DEFERRED" (fp)
+    180 / 180 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 3.45 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 180 variants (13.73s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/Splatmap/Standard-Base" pass "ShadowCaster" (vp)
+    12 / 12 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.26 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 12 variants (0.93s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/Splatmap/Standard-Base" pass "ShadowCaster" (fp)
+    24 / 24 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.34 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 24 variants (1.28s CPU time), skipped 0 variants
+Serialized binary data for shader Hidden/TerrainEngine/Splatmap/Standard-Base in 0.00s
+    metal (total internal programs: 1644, unique: 832)
+Shader warning in 'Hidden/TerrainEngine/Splatmap/Standard-Base': Hidden/TerrainEngine/Splatmap/Standard-Base shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+Compressed shader 'Hidden/TerrainEngine/Splatmap/Standard-Base' on metal from 5.38MB to 0.20MB
+Compressed shader 'Hidden/TerrainEngine/Splatmap/Standard-Base' in 0.06s
+Compiling shader "Hidden/TerrainEngine/Splatmap/Standard-BaseGen" pass "" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.13s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/Splatmap/Standard-BaseGen" pass "" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.11s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/Splatmap/Standard-BaseGen" pass "" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.13s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/Splatmap/Standard-BaseGen" pass "" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.14s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/Splatmap/Standard-BaseGen" pass "" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.13s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/Splatmap/Standard-BaseGen" pass "" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.11s CPU time), skipped 0 variants
+Serialized binary data for shader Hidden/TerrainEngine/Splatmap/Standard-BaseGen in 0.00s
+    metal (total internal programs: 18, unique: 5)
+Compiling shader "Hidden/TerrainEngine/PaintHeight" pass "Raise/Lower Heights" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/PaintHeight" pass "Raise/Lower Heights" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/PaintHeight" pass "Stamp Heights" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/PaintHeight" pass "Stamp Heights" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/PaintHeight" pass "Set Heights" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/PaintHeight" pass "Set Heights" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.13s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/PaintHeight" pass "Smooth Heights" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/PaintHeight" pass "Smooth Heights" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.13s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/PaintHeight" pass "Paint Texture" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.14s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/PaintHeight" pass "Paint Texture" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/PaintHeight" pass "Paint Holes" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/PaintHeight" pass "Paint Holes" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+Serialized binary data for shader Hidden/TerrainEngine/PaintHeight in 0.00s
+    metal (total internal programs: 36, unique: 7)
+Compiling shader "Hidden/TerrainEngine/HeightBlitCopy" pass "" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/HeightBlitCopy" pass "" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.11s CPU time), skipped 0 variants
+Serialized binary data for shader Hidden/TerrainEngine/HeightBlitCopy in 0.00s
+    metal (total internal programs: 6, unique: 2)
+Compiling shader "Hidden/TerrainEngine/GenerateNormalmap" pass "" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.13s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/GenerateNormalmap" pass "" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.07 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.18s CPU time), skipped 0 variants
+Serialized binary data for shader Hidden/TerrainEngine/GenerateNormalmap in 0.00s
+    metal (total internal programs: 6, unique: 2)
+Compiling shader "Hidden/TerrainEngine/TerrainLayerUtils" pass "Get Terrain Layer Channel" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/TerrainLayerUtils" pass "Get Terrain Layer Channel" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.11s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/TerrainLayerUtils" pass "Set Terrain Layer Channel" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/TerrainLayerUtils" pass "Set Terrain Layer Channel" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/TerrainLayerUtils" pass "Blit Copy Highest Mip" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/TerrainLayerUtils" pass "Blit Copy Highest Mip" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.11s CPU time), skipped 0 variants
+Serialized binary data for shader Hidden/TerrainEngine/TerrainLayerUtils in 0.00s
+    metal (total internal programs: 18, unique: 5)
+Compiling shader "Hidden/TerrainEngine/CrossBlendNeighbors" pass "" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+Compiling shader "Hidden/TerrainEngine/CrossBlendNeighbors" pass "" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.13s CPU time), skipped 0 variants
+Serialized binary data for shader Hidden/TerrainEngine/CrossBlendNeighbors in 0.00s
+    metal (total internal programs: 6, unique: 2)
+Compiling shader "Standard (Specular setup)" pass "FORWARD" (vp)
+    306 / 306 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 6.23 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 306 variants (24.83s CPU time), skipped 0 variants
+Compiling shader "Standard (Specular setup)" pass "FORWARD" (fp)
+    216 / 216 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 5.84 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 216 variants (23.22s CPU time), skipped 0 variants
+Compiling shader "Standard (Specular setup)" pass "FORWARD_DELTA" (vp)
+    423 / 423 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 8.79 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 423 variants (35.02s CPU time), skipped 0 variants
+Compiling shader "Standard (Specular setup)" pass "FORWARD_DELTA" (fp)
+    423 / 423 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 10.08 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 423 variants (40.21s CPU time), skipped 0 variants
+Compiling shader "Standard (Specular setup)" pass "ShadowCaster" (vp)
+    18 / 18 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.30 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 18 variants (1.11s CPU time), skipped 0 variants
+Compiling shader "Standard (Specular setup)" pass "ShadowCaster" (fp)
+    18 / 18 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.26 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 18 variants (0.95s CPU time), skipped 0 variants
+Compiling shader "Standard (Specular setup)" pass "DEFERRED" (vp)
+    135 / 135 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 2.68 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 135 variants (10.65s CPU time), skipped 0 variants
+Compiling shader "Standard (Specular setup)" pass "DEFERRED" (fp)
+    135 / 135 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 2.82 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 135 variants (11.21s CPU time), skipped 0 variants
+Compiling shader "Standard (Specular setup)" pass "FORWARD" (vp)
+    162 / 162 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 3.42 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 162 variants (13.60s CPU time), skipped 0 variants
+Compiling shader "Standard (Specular setup)" pass "FORWARD" (fp)
+    72 / 72 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 1.93 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 72 variants (7.60s CPU time), skipped 0 variants
+Compiling shader "Standard (Specular setup)" pass "FORWARD_DELTA" (vp)
+    315 / 315 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 6.66 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 315 variants (26.55s CPU time), skipped 0 variants
+Compiling shader "Standard (Specular setup)" pass "FORWARD_DELTA" (fp)
+    315 / 315 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 7.20 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 315 variants (28.68s CPU time), skipped 0 variants
+Compiling shader "Standard (Specular setup)" pass "ShadowCaster" (vp)
+    18 / 18 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.33 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 18 variants (1.23s CPU time), skipped 0 variants
+Compiling shader "Standard (Specular setup)" pass "ShadowCaster" (fp)
+    18 / 18 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.29 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 18 variants (1.07s CPU time), skipped 0 variants
+Serialized binary data for shader Standard (Specular setup) in 0.00s
+    metal (total internal programs: 2574, unique: 957)
+Compressed shader 'Standard (Specular setup)' on metal from 6.05MB to 0.23MB
+Compressed shader 'Standard (Specular setup)' in 0.07s
+Compiling shader "Legacy Shaders/Particles/Alpha Blended Premultiply" pass "" (vp)
+    6 / 6 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.12 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 6 variants (0.38s CPU time), skipped 0 variants
+Compiling shader "Legacy Shaders/Particles/Alpha Blended Premultiply" pass "" (fp)
+    6 / 6 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.10 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 6 variants (0.32s CPU time), skipped 0 variants
+Serialized binary data for shader Legacy Shaders/Particles/Alpha Blended Premultiply in 0.00s
+    metal (total internal programs: 12, unique: 4)
+Compiling shader "Legacy Shaders/VertexLit" pass "" (vp)
+    9 / 9 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.27 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 9 variants (0.95s CPU time), skipped 0 variants
+Compiling shader "Legacy Shaders/VertexLit" pass "" (fp)
+    9 / 9 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.14 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 9 variants (0.48s CPU time), skipped 0 variants
+Compiling shader "Legacy Shaders/VertexLit" pass "" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.14s CPU time), skipped 0 variants
+Compiling shader "Legacy Shaders/VertexLit" pass "" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+Compiling shader "Legacy Shaders/VertexLit" pass "ShadowCaster" (vp)
+    12 / 12 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.23 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 12 variants (0.84s CPU time), skipped 0 variants
+Compiling shader "Legacy Shaders/VertexLit" pass "ShadowCaster" (fp)
+    12 / 12 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.19 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 12 variants (0.67s CPU time), skipped 0 variants
+Serialized binary data for shader Legacy Shaders/VertexLit in 0.00s
+    metal (total internal programs: 48, unique: 16)
+Compiling shader "Legacy Shaders/Diffuse" pass "FORWARD" (vp)
+    204 / 204 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 4.27 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 204 variants (16.96s CPU time), skipped 0 variants
+Compiling shader "Legacy Shaders/Diffuse" pass "FORWARD" (fp)
+    144 / 144 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 2.69 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 144 variants (10.65s CPU time), skipped 0 variants
+Compiling shader "Legacy Shaders/Diffuse" pass "FORWARD" (vp)
+    15 / 15 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.29 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 15 variants (1.06s CPU time), skipped 0 variants
+Compiling shader "Legacy Shaders/Diffuse" pass "FORWARD" (fp)
+    15 / 15 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.28 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 15 variants (1.04s CPU time), skipped 0 variants
+Compiling shader "Legacy Shaders/Diffuse" pass "PREPASS" (vp)
+    6 / 6 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.13 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 6 variants (0.43s CPU time), skipped 0 variants
+Compiling shader "Legacy Shaders/Diffuse" pass "PREPASS" (fp)
+    6 / 6 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.11 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 6 variants (0.36s CPU time), skipped 0 variants
+Compiling shader "Legacy Shaders/Diffuse" pass "PREPASS" (vp)
+    90 / 90 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 1.94 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 90 variants (7.63s CPU time), skipped 0 variants
+Compiling shader "Legacy Shaders/Diffuse" pass "PREPASS" (fp)
+    90 / 90 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 1.46 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 90 variants (5.74s CPU time), skipped 0 variants
+Compiling shader "Legacy Shaders/Diffuse" pass "DEFERRED" (vp)
+    90 / 90 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 1.84 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 90 variants (7.23s CPU time), skipped 0 variants
+Compiling shader "Legacy Shaders/Diffuse" pass "DEFERRED" (fp)
+    90 / 90 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 1.63 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 90 variants (6.43s CPU time), skipped 0 variants
+Serialized binary data for shader Legacy Shaders/Diffuse in 0.00s
+    metal (total internal programs: 750, unique: 249)
+Compiling shader "Hidden/Internal-StencilWrite" pass "" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-StencilWrite" pass "" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.11s CPU time), skipped 0 variants
+Serialized binary data for shader Hidden/Internal-StencilWrite in 0.00s
+    metal (total internal programs: 6, unique: 2)
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.14s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.11s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.15s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.13s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.10 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.25s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.13s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.11 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.28s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.15s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.07 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.17s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.11s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.07 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.17s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.13s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.07 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.16s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.13s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.07 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.18s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.05 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.12s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.10 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.25s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.13s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (vp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.10 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.24s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-DepthNormalsTexture" pass "" (fp)
+    3 / 3 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 0.06 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 3 variants (0.13s CPU time), skipped 0 variants
+Serialized binary data for shader Hidden/Internal-DepthNormalsTexture in 0.00s
+    metal (total internal programs: 60, unique: 16)
+Compiling shader "Hidden/Internal-PrePassLighting" pass "" (vp)
+    141 / 141 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 2.43 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 141 variants (9.62s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-PrePassLighting" pass "" (fp)
+    141 / 141 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 2.80 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 141 variants (11.09s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-PrePassLighting" pass "" (vp)
+    141 / 141 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
+    finished in 2.41 seconds. Local cache hits 0 (0.00s CPU time), remote cache hits 0 (0.00s CPU time), compiled 141 variants (9.55s CPU time), skipped 0 variants
+Compiling shader "Hidden/Internal-PrePassLighting" pass "" (fp)
+    141 / 141 variants left after stripping, processed in 0.00 seconds
+    starting compilation...
