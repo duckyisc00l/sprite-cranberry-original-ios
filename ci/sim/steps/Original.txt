@@ -1,11 +1,13 @@
-# Thirstiest Time Of The Year Reimagined (Unity, landscape; needs axe_version v1.6.0). Points are portrait
-# (375x667): a landscape point (lx, ly) from the top left of the game's view is (x = 375 - ly, y = lx).
-# Menu cans, left to right: PLAY (135, 352), MENU (135, 392), END (135, 432). END quits the app.
-wait 6
+# Thirstiest Time of the Year, the original jam build (Unity, landscape; needs axe_version v1.6.0).
+# Points are portrait (375x667): a landscape point (lx, ly) from the top left of the game's view
+# is (x = 375 - ly, y = lx). Touch buttons (bottom right): THROW (82, 582), USE (62, 500),
+# JUMP (145, 514), RUN (170, 594); MENU top left (241, 37).
+wait 8
 shot 0-menu
-hold 135 352 0.4
-wait 16
-shot 1-level
+# Play, in the left column of the main menu (first guess; adjusted after the first screenshot)
+hold 250 370 0.3
+wait 14
+shot 1-house
 # floating stick on the left: walk forward (thumb up on screen = larger x here)
 swipe 115 150 195 150
 swipe 115 150 195 150
@@ -17,26 +19,22 @@ swipe 185 430 185 560
 swipe 185 430 185 560
 wait 1
 shot 3-looked
-swipe 150 450 230 450
+# USE (E), JUMP, THROW
+hold 62 500 0.4
 wait 1
-shot 4-looked-up
-# USE (bottom right) then TAKE
-hold 82 582 0.3
+shot 4-use
+hold 145 514 0.2
+wait 1
+shot 5-jump
+hold 82 582 0.2
 wait 2
-shot 5-use
-hold 59 502 0.3
-wait 3
-shot 6-take
-wait 10
-shot 7-later
-# MENU (top left) back to the cans menu; the GRAPHICS / 120 FPS switches show top right
-hold 346 35 0.3
-wait 8
-shot 8-menu-switches
-# GRAPHICS -> LOW, then play again to see the light mode
-hold 350 587 0.3
+shot 6-throw
+# MENU opens the pause menu (only MENU stays on screen), then closes it
+hold 241 37 0.2
 wait 2
-shot 9-graphics-low
-hold 135 352 0.4
-wait 16
-shot 10-level-low
+shot 7-pause
+hold 241 37 0.2
+wait 2
+shot 8-resumed
+wait 12
+shot 9-later
