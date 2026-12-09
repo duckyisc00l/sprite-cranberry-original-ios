@@ -35,3 +35,10 @@ jobs:
           git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
           git checkout --orphan r-sim-only && git rm -rfq . && rm -rf ci simapp out
           cp -r /tmp/r/. . && git add -A && git commit -qm "sim-only ${{ github.run_number }} (from run ${{ inputs.from_run }})" && git push -f origin r-sim-only
+      - name: Publish the results to branch r-sim (screenshots, summary, logs' last lines)
+        if: always()
+        run: |
+          mkdir -p /tmp/r; for f in $(find out/sim -type f); do d=/tmp/r/$(basename "$f"); case "$f" in *.log) tail -400 "$f" > "$d";; *.mp4|*.mov) ;; *) cp "$f" "$d";; esac; done
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git checkout --orphan r-sim && git rm -rfq . && rm -rf out simapp ci
+          cp -r /tmp/r/. . && git add -A && git commit -qm "sim ${{ github.run_number }} from ${{ inputs.from_run }}" && git push -f origin r-sim
