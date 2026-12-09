@@ -1,0 +1,134 @@
+{
+"4451daa3654985b0f0a078d469c44d9d": [
+"TMPro.TMP_SubMesh",
+"com.unity.textmeshpro"
+],
+"105c99c0d6ddf825a3362dbe63e245c5": [
+"TMPro.TextContainer",
+"com.unity.textmeshpro"
+],
+"d5b6235243fa4cd119512fcad8201c98": [
+"TMPro.TMP_SubMeshUI",
+"com.unity.textmeshpro"
+],
+"07919f66825ff768fb54d6b565cdfa40": [
+"TMPro.TMP_TextElement",
+"com.unity.textmeshpro"
+],
+"cd91873da55c3967ce982946c8f0c1d7": [
+"TMPro.TMP_Compatibility",
+"com.unity.textmeshpro"
+],
+"b1ef199675aaf3b8555ffc592bbc6a87": [
+"TMPro.TMPro_ExtensionMethods",
+"com.unity.textmeshpro"
+],
+"8cbae2bda620f19c21742c4c14c2d2a6": [
+"TMPro.TMP_Text",
+"com.unity.textmeshpro"
+],
+"de127859fc7fd527a7dd41e7a29cfad0": [
+"TMPro.TMPro_EventManager",
+"com.unity.textmeshpro"
+],
+"fd1574028dcab396f6850aeeb3bbd69b": [
+"TMPro.TMP_LineInfo",
+"com.unity.textmeshpro"
+],
+"980039690deb2d195743bb215a5d7376": [
+"TMPro.TMP_MaterialManager",
+"com.unity.textmeshpro"
+],
+"5f6ef641291f6ab3c6510ba9cbd340a7": [
+"TMPro.TMP_ColorGradient",
+"com.unity.textmeshpro"
+],
+"eef129d5e40c07af534a8e24da6b5c16": [
+"TMPro.TMP_FontAsset",
+"com.unity.textmeshpro"
+],
+"ce32fd524196ff4ac04ee24e34f8eed6": [
+"TMPro.TMP_ScrollbarEventHandler",
+"com.unity.textmeshpro"
+],
+"0a12ab3c9781b13baa0b0a7e5061c850": [
+"TMPro.TMP_Sprite",
+"com.unity.textmeshpro"
+],
+"3f96b1d166d19b209697e35b35d65c76": [
+"TMPro.TextMeshProUGUI",
+"com.unity.textmeshpro"
+],
+"5010bf25f3be2062d4e57a7a5d95a420": [
+"TMPro.TMP_StyleSheet",
+"com.unity.textmeshpro"
+],
+"438091fe01b8d1de8967d76108a74cf6": [
+"TMPro.TMP_TextUtilities",
+"com.unity.textmeshpro"
+],
+"334b62b4cc4278abfdc8633a8613c078": [
+"TMPro.TMP_Asset",
+"com.unity.textmeshpro"
+],
+"b3ac13385bcee113c2efe961c9425965": [
+"TMPro.TMP_TextInfo",
+"com.unity.textmeshpro"
+],
+"7a872b78fc36d1d4fc2d0b438e4af19e": [
+"TMPro.TMP_DefaultControls",
+"com.unity.textmeshpro"
+],
+"17f123e88157e1697989e20c2b47f033": [
+"TMPro.TMP_InputValidator",
+"com.unity.textmeshpro"
+],
+"dfb118be96e34ebd31373e9193059731": [
+"TMPro.TMP_InputField",
+"com.unity.textmeshpro"
+],
+"3c378a0adc6647c0b84d6a5b0f7cda26": [
+"TMPro.MaterialReferenceManager",
+"com.unity.textmeshpro"
+],
+"048e953bf29dbb0a6c753520afca19de": [
+"TMPro.TMP_SpriteAnimator",
+"com.unity.textmeshpro"
+],
+"2823324e9acb048a029da0e1284d37f2": [
+"TMPro.TMP_UpdateManager",
+"com.unity.textmeshpro"
+],
+"cb76c5d17406ca687af5b03544da78f5": [
+"TMPro.TMP_SelectionCaret",
+"com.unity.textmeshpro"
+],
+"e943abaee2cb7e7dafd54c6ac23814b9": [
+"TMPro.TMP_MeshInfo",
+"com.unity.textmeshpro"
+],
+"2f56315d7dcebc4c4a63fc2745da7807": [
+"TMPro.TMP_SpriteAsset",
+"com.unity.textmeshpro"
+],
+"b3c99da3166f7ebde625a0d5838e8195": [
+"TMPro.TMP_Settings",
+"com.unity.textmeshpro"
+],
+"230acc8aeaceb5ebac5b9065907f02aa": [
+"TMPro.TMP_Style",
+"com.unity.textmeshpro"
+],
+"334b3af4b97d3ad6a80278f82bcc6489": [
+"TMPro.TextMeshPro",
+"com.unity.textmeshpro"
+],
+"0a2792842caef66f8a2d93f7ffc6202a": [
+"TMPro.FastAction",
+"com.unity.textmeshpro"
+],
+"b90b3bc10698308e1dc7806d1e151c45": [
+"TMPro.TMP_Dropdown",
+"com.unity.textmeshpro"
+]
+}
