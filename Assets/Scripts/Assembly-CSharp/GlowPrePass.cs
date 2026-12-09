@@ -13,7 +13,7 @@ public class GlowPrePass : MonoBehaviour
 	private void OnEnable()
 	{
 		PrePass = new RenderTexture(Screen.width, Screen.height, 24);
-		PrePass.antiAliasing = QualitySettings.antiAliasing;
+		PrePass.antiAliasing = Mathf.Max(1, QualitySettings.antiAliasing);
 		Blurred = new RenderTexture(Screen.width >> 1, Screen.height >> 1, 0);
 		Camera component = GetComponent<Camera>();
 		Shader shader = Shader.Find("Hidden/GlowReplace");
