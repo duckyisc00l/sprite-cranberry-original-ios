@@ -31,7 +31,7 @@ public class MouseLook : MonoBehaviour
 	{
 		Quaternion quaternion = Quaternion.Euler(targetDirection);
 		Quaternion quaternion2 = Quaternion.Euler(targetCharacterDirection);
-		Vector2 a = new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y"));
+		Vector2 a = new Vector2(TInput.GetAxisRaw("Mouse X"), TInput.GetAxisRaw("Mouse Y"));
 		a = Vector2.Scale(a, new Vector2(sensitivity.x * Smoothing.x, sensitivity.y * Smoothing.y));
 		_smoothMouse.x = Mathf.Lerp(_smoothMouse.x, a.x, 1f / Smoothing.x);
 		_smoothMouse.y = Mathf.Lerp(_smoothMouse.y, a.y, 1f / Smoothing.y);

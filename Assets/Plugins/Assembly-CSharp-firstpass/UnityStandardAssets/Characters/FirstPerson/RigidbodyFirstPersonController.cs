@@ -54,7 +54,7 @@ namespace UnityStandardAssets.Characters.FirstPerson
 					{
 						CurrentTargetSpeed = ForwardSpeed;
 					}
-					if (Input.GetKey(RunKey))
+					if (TInput.GetKey(RunKey))
 					{
 						CurrentTargetSpeed *= RunMultiplier;
 						m_Running = true;
@@ -148,7 +148,7 @@ namespace UnityStandardAssets.Characters.FirstPerson
 		private void Update()
 		{
 			RotateView();
-			if (CrossPlatformInputManager.GetButtonDown("Jump") && !m_Jump)
+			if (TInput.GetButtonDown("Jump") && !m_Jump)
 			{
 				m_Jump = true;
 			}
@@ -215,8 +215,8 @@ namespace UnityStandardAssets.Characters.FirstPerson
 		{
 			Vector2 vector = new Vector2
 			{
-				x = CrossPlatformInputManager.GetAxis("Horizontal"),
-				y = CrossPlatformInputManager.GetAxis("Vertical")
+				x = TInput.GetAxis("Horizontal"),
+				y = TInput.GetAxis("Vertical")
 			};
 			movementSettings.UpdateDesiredTargetSpeed(vector);
 			return vector;

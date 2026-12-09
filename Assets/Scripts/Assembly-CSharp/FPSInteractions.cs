@@ -71,7 +71,7 @@ public class FPSInteractions : MonoBehaviour
 
 	private void Update()
 	{
-		if (Input.GetMouseButtonDown(0) && fantas > 0)
+		if (TInput.GetMouseButtonDown(0) && fantas > 0)
 		{
 			Fire();
 			fantas--;
@@ -80,14 +80,14 @@ public class FPSInteractions : MonoBehaviour
 			audioSource.Play();
 			countFanta();
 		}
-		if (Input.GetKeyDown(KeyCode.E))
+		if (TInput.GetKeyDown(KeyCode.E))
 		{
 			Interact();
 		}
-		if (Input.GetKeyDown(KeyCode.Space))
+		if (TInput.GetKeyDown(KeyCode.Space))
 		{
 		}
-		if (Input.GetKeyDown(KeyCode.Escape) && canOPenMenu)
+		if (TInput.GetKeyDown(KeyCode.Escape) && canOPenMenu)
 		{
 			if (!menuop)
 			{

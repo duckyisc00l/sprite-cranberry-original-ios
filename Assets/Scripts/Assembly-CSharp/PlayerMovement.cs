@@ -29,7 +29,7 @@ public class PlayerMovement : MonoBehaviour
 
 	private void Update()
 	{
-		jump = jump || Input.GetButtonDown("Jump");
+		jump = jump || TInput.GetButtonDown("Jump");
 	}
 
 	private void FixedUpdate()
@@ -40,7 +40,7 @@ public class PlayerMovement : MonoBehaviour
 		GetComponent<Rigidbody>().rotation = Quaternion.Lerp(GetComponent<Rigidbody>().rotation, b, RotationRate);
 		Vector3 normalized = Vector3.Cross(base.transform.up, -LookTransform.right).normalized;
 		Vector3 normalized2 = Vector3.Cross(base.transform.up, LookTransform.forward).normalized;
-		Vector3 direction = (normalized * Input.GetAxis("Vertical") + normalized2 * Input.GetAxis("Horizontal")) * Velocity;
+		Vector3 direction = (normalized * TInput.GetAxis("Vertical") + normalized2 * TInput.GetAxis("Horizontal")) * Velocity;
 		Vector3 vector = base.transform.InverseTransformDirection(GetComponent<Rigidbody>().velocity);
 		Vector3 vector2 = base.transform.InverseTransformDirection(direction) - vector;
 		vector2 = Vector3.ClampMagnitude(vector2, (!flag) ? AirControl : GroundControl);

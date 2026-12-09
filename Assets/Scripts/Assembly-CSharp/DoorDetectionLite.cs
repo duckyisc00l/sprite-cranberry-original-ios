@@ -61,7 +61,7 @@ public class DoorDetectionLite : MonoBehaviour
 				}
 				GameObject gameObject = hitInfo.transform.gameObject;
 				DoorRotationLite component = gameObject.GetComponent<DoorRotationLite>();
-				if (Input.GetKey(Character) && !hitInfo.collider.GetComponent<DoorRotationLite>().broken && !component.RotationPending)
+				if (TInput.GetKey(Character) && !hitInfo.collider.GetComponent<DoorRotationLite>().broken && !component.RotationPending)
 				{
 					StartCoroutine(hitInfo.collider.GetComponent<DoorRotationLite>().Move());
 				}

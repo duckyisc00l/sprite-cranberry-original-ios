@@ -108,7 +108,7 @@ namespace UnityStandardAssets.Characters.FirstPerson
 		{
 			if (!m_Jump)
 			{
-				m_Jump = CrossPlatformInputManager.GetButtonDown("Jump");
+				m_Jump = TInput.GetButtonDown("Jump");
 			}
 			if (!m_PreviouslyGrounded && m_CharacterController.isGrounded)
 			{
@@ -216,11 +216,11 @@ namespace UnityStandardAssets.Characters.FirstPerson
 
 		private void GetInput(out float speed)
 		{
-			float axisRaw = CrossPlatformInputManager.GetAxisRaw("Horizontal");
-			float axisRaw2 = CrossPlatformInputManager.GetAxisRaw("Vertical");
+			float axisRaw = TInput.GetAxisRaw("Horizontal");
+			float axisRaw2 = TInput.GetAxisRaw("Vertical");
 			vel = new Vector2(axisRaw, axisRaw2).magnitude;
 			bool isWalking = m_IsWalking;
-			m_IsWalking = !Input.GetKey(KeyCode.LeftShift);
+			m_IsWalking = !TInput.GetKey(KeyCode.LeftShift);
 			speed = ((!m_IsWalking) ? m_RunSpeed : m_WalkSpeed);
 			m_Input = new Vector2(axisRaw, axisRaw2);
 			if (m_Input.sqrMagnitude > 1f)
