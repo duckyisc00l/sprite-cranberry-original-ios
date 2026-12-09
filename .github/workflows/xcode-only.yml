@@ -1,0 +1,172 @@
+name: xcode-only
+# Re-run just the Mac half of unity-build (unsigned IPA, Simulator app and play test) from the Xcode
+# projects that an earlier unity-build run exported. No Unity. Use after an Xcode-side failure.
+on:
+  workflow_dispatch:
+    inputs:
+      from_run: { description: "run id of the unity-build run that exported the Xcode projects", required: true }
+      mode: { default: both, description: "ipa, sim or both (kept for the copied job conditions)" }
+      name: { default: Thirstiest }
+permissions: { contents: write, actions: read }
+concurrency:
+  group: xcode-only-${{ inputs.name }}
+  cancel-in-progress: true
+jobs:
+  ipa:
+    if: inputs.mode != 'compile'
+    # Older Unity versions' IL2CPP crashes on macOS 26 (System.ConsolePal "Array dimensions exceeded"): use macOS 15.
+    runs-on: macos-15-intel   # Apple-chip Macs often queue for 15+ minutes; Intel ones build iPhone apps too
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: lab, sparse-checkout: "ci/sim\nci/ccache" }
+      - uses: actions/download-artifact@v4
+        with: { name: xcode-project, path: ios, run-id: "${{ inputs.from_run }}", github-token: "${{ github.token }}" }
+      - name: Restore run permissions (artifacts drop the executable bit; Xcode's script phases need it)
+        run: chmod -R u+x ios/Il2CppOutputProject/IL2CPP/build/deploy 2>/dev/null; find ios -maxdepth 2 -type f \( -name '*.sh' -o -name 'MapFileParser*' -o -name 'usymtool*' \) -exec chmod u+x {} + ; true
+      - name: Build and run in the iPhone Simulator
+        if: inputs.mode == 'sim'
+        run: |
+          mkdir -p out; cd ios; set +e
+          xcodebuild -project Unity-iPhone.xcodeproj -scheme Unity-iPhone -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build > ../out/xcodebuild.log 2>&1
+          xc=$?; echo "xcodebuild (simulator) exit $xc" | tee ../out/log.txt; grep -E "error:|\*\* BUILD" ../out/xcodebuild.log | head -30 | tee -a ../out/log.txt
+          [ "$xc" = 0 ] || exit 1
+          app=$(find dd/Build/Products -maxdepth 2 -name '*.app' | head -1); cd ..
+          lab/ci/sim/run.sh "ios/$app" out/sim 40
+      - name: Restore IL2CPP's C++ build cache (Bee artifacts, kept between runs)
+        uses: actions/cache/restore@v4
+        with:
+          path: ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphoneos/artifacts
+          key: bee-${{ inputs.name }}-dev-${{ github.run_id }}
+          restore-keys: bee-${{ inputs.name }}-dev-
+      - name: Restore the compile cache (ccache)
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.ccache
+          key: ccache-${{ inputs.name }}-dev-${{ github.run_id }}
+          restore-keys: ccache-${{ inputs.name }}-dev-
+      - name: Compile through ccache (only C++ whose content changed is compiled again)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: CI_DIR=$( [ -d lab/ci ] && echo lab/ci || echo ci ); "$CI_DIR/ccache/setup.sh"
+      - name: Build unsigned IPA
+        if: inputs.mode == 'ipa' || inputs.mode == 'both'
+        run: |
+          mkdir -p out; xcodebuild -version | tee out/log.txt
+          cd ios
+          set +e
+          # TERM=dumb: Unity's IL2CPP tool (.NET) crashes in System.ConsolePal ("Array dimensions exceeded") with the runner's TERM.
+          TERM=dumb xcodebuild -project Unity-iPhone.xcodeproj -scheme Unity-iPhone -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath dd $XC_CCACHE \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > ../out/xcodebuild.log 2>&1
+          xc=$?; echo "xcodebuild exit $xc" | tee -a ../out/log.txt
+          grep -E "error:|\*\* BUILD" ../out/xcodebuild.log | head -40 | tee -a ../out/log.txt
+          [ "$xc" = 0 ] || { grep -E "error:|Exception|failed" ../out/xcodebuild.log | head -20
+            echo "--- before the failed script phase:"; grep -n -B80 "Command PhaseScriptExecution failed" ../out/xcodebuild.log | grep -vE "^[0-9]+-\s*(cd |export |/Applications|builtin-)" | tail -80 | cut -c1-300; exit 1; }
+          app=$(find dd/Build/Products -maxdepth 2 -name '*.app' | head -1); [ -n "$app" ] || exit 1
+          mkdir -p Payload && cp -R "$app" Payload/ && zip -qry "../${{ inputs.name }}.ipa" Payload
+          cd .. && ls -la *.ipa | tee -a out/log.txt
+      - name: Compile cache stats
+        if: always()
+        run: CI_DIR=$( [ -d lab/ci ] && echo lab/ci || echo ci ); "$CI_DIR/ccache/setup.sh" stats | tee -a out/ccache.txt
+      - name: Save the compile cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.ccache
+          key: ccache-${{ inputs.name }}-dev-${{ github.run_id }}
+      - name: Save IL2CPP's C++ build cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphoneos/artifacts
+          key: bee-${{ inputs.name }}-dev-${{ github.run_id }}
+      - name: Publish the IPA as a release
+        if: inputs.mode == 'ipa' || inputs.mode == 'both'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create "${{ inputs.name }}-${{ github.run_number }}" "${{ inputs.name }}.ipa" -R "${{ github.repository }}" --notes "Unsigned IPA (lab test build)." --prerelease
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ipa-logs, path: out }
+  simbuild:
+    # mode both: the Simulator project builds on a second Mac while the ipa job builds the phone one
+    if: inputs.mode == 'both'
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: lab, sparse-checkout: "ci/ccache" }
+      - uses: actions/download-artifact@v4
+        with: { name: xcode-project-sim, path: ios, run-id: "${{ inputs.from_run }}", github-token: "${{ github.token }}" }
+      - name: Restore run permissions (artifacts drop the executable bit; Xcode's script phases need it)
+        run: chmod -R u+x ios/Il2CppOutputProject/IL2CPP/build/deploy 2>/dev/null; find ios -maxdepth 2 -type f \( -name '*.sh' -o -name 'MapFileParser*' -o -name 'usymtool*' \) -exec chmod u+x {} + ; true
+      - name: Restore IL2CPP's C++ build cache (Bee artifacts, kept between runs)
+        uses: actions/cache/restore@v4
+        with:
+          path: ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphonesimulator/artifacts
+          key: bee-${{ inputs.name }}-sim-${{ github.run_id }}
+          restore-keys: bee-${{ inputs.name }}-sim-
+      - name: Restore the compile cache (ccache)
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.ccache
+          key: ccache-${{ inputs.name }}-sim-${{ github.run_id }}
+          restore-keys: ccache-${{ inputs.name }}-sim-
+      - name: Compile through ccache (only C++ whose content changed is compiled again)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: CI_DIR=$( [ -d lab/ci ] && echo lab/ci || echo ci ); "$CI_DIR/ccache/setup.sh"
+      - name: Build for the iPhone Simulator (x86_64; Apple-chip Macs run it through Rosetta)
+        run: |
+          mkdir -p out; cd ios; set +e
+          TERM=dumb xcodebuild -project Unity-iPhone.xcodeproj -scheme Unity-iPhone -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath dd ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO EXCLUDED_ARCHS="" $XC_CCACHE \
+            DEBUG_INFORMATION_FORMAT=dwarf COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO build > ../out/xcodebuild-sim.log 2>&1
+          xc=$?; echo "xcodebuild (simulator) exit $xc" | tee ../out/sim-build.txt; grep -E "error:|\*\* BUILD" ../out/xcodebuild-sim.log | head -30 | tee -a ../out/sim-build.txt
+          [ "$xc" = 0 ] || { echo "--- before the failed script phase:"; grep -n -B80 "Command PhaseScriptExecution failed" ../out/xcodebuild-sim.log | grep -vE "^[0-9]+-\s*(cd |export |/Applications|builtin-)" | tail -80 | cut -c1-300; exit 1; }
+          app=$(find dd/Build/Products -maxdepth 2 -name '*.app' | head -1)
+          mkdir -p ../sim/Payload && cp -R "$app" ../sim/Payload/ && (cd ../sim && zip -qry app.zip Payload)
+      - uses: actions/upload-artifact@v4
+        with: { name: unity-sim-app, path: sim/app.zip }
+      - name: Compile cache stats
+        if: always()
+        run: CI_DIR=$( [ -d lab/ci ] && echo lab/ci || echo ci ); "$CI_DIR/ccache/setup.sh" stats | tee -a out/ccache.txt
+      - name: Save the compile cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.ccache
+          key: ccache-${{ inputs.name }}-sim-${{ github.run_id }}
+      - name: Save IL2CPP's C++ build cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ios/dd/Build/Intermediates.noindex/Unity-iPhone.build/Release-iphonesimulator/artifacts
+          key: bee-${{ inputs.name }}-sim-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: simbuild-logs, path: out }
+  sim:
+    # starts alongside simbuild (not after it): the simulator boots on its own Mac while the app compiles
+    if: inputs.mode == 'both'
+    uses: ./.github/workflows/fast-sim.yml
+    with:
+      app_artifact: unity-sim-app
+      wait_for_app: 90
+      wait: 60
+      steps_file: ci/sim/steps/Original.txt
+      axe_version: v1.6.0
+  publish:
+    needs: [ipa, simbuild, sim]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: art, pattern: "*logs*" }
+      - name: Publish logs to branch r-build-${{ inputs.name }}
+        run: |
+          mkdir -p /tmp/r
+          for f in $(find art -type f); do d=/tmp/r/$(echo "${f#art/}" | tr / -); case "$f" in *.log) tail -400 "$f" > "$d";; *) cp "$f" "$d";; esac; done
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git checkout --orphan "r-build-${{ inputs.name }}" && git rm -rfq . && rm -rf art ci
+          cp -r /tmp/r/. . && git add -A && git commit -qm "build ${{ github.run_number }}" && git push -f origin "r-build-${{ inputs.name }}"
