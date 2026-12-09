@@ -201,7 +201,8 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > ../out/xcodebuild.log 2>&1
           xc=$?; echo "xcodebuild exit $xc" | tee -a ../out/log.txt
           grep -E "error:|\*\* BUILD" ../out/xcodebuild.log | head -40 | tee -a ../out/log.txt
-          [ "$xc" = 0 ] || { grep -E "error:|Exception|failed" ../out/xcodebuild.log | head -20; exit 1; }
+          [ "$xc" = 0 ] || { grep -E "error:|Exception|failed" ../out/xcodebuild.log | head -20
+            echo "--- before the failed script phase:"; grep -n -B80 "Command PhaseScriptExecution failed" ../out/xcodebuild.log | grep -vE "^[0-9]+-\s*(cd |export |/Applications|builtin-)" | tail -80 | cut -c1-300; exit 1; }
           app=$(find dd/Build/Products -maxdepth 2 -name '*.app' | head -1); [ -n "$app" ] || exit 1
           mkdir -p Payload && cp -R "$app" Payload/ && zip -qry "../${{ inputs.name }}.ipa" Payload
           cd .. && ls -la *.ipa | tee -a out/log.txt
@@ -260,7 +261,7 @@ jobs:
             -destination 'generic/platform=iOS Simulator' -derivedDataPath dd ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO EXCLUDED_ARCHS="" $XC_CCACHE \
             DEBUG_INFORMATION_FORMAT=dwarf COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO build > ../out/xcodebuild-sim.log 2>&1
           xc=$?; echo "xcodebuild (simulator) exit $xc" | tee ../out/sim-build.txt; grep -E "error:|\*\* BUILD" ../out/xcodebuild-sim.log | head -30 | tee -a ../out/sim-build.txt
-          [ "$xc" = 0 ] || exit 1
+          [ "$xc" = 0 ] || { echo "--- before the failed script phase:"; grep -n -B80 "Command PhaseScriptExecution failed" ../out/xcodebuild-sim.log | grep -vE "^[0-9]+-\s*(cd |export |/Applications|builtin-)" | tail -80 | cut -c1-300; exit 1; }
           app=$(find dd/Build/Products -maxdepth 2 -name '*.app' | head -1)
           mkdir -p ../sim/Payload && cp -R "$app" ../sim/Payload/ && (cd ../sim && zip -qry app.zip Payload)
       - uses: actions/upload-artifact@v4
