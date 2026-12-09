@@ -1,32 +1,27 @@
-// Touch controls for the iPhone port: round, see-through buttons named after the game's own actions.
-// The game reads keys and the mouse through UnityEngine.Input. ci/touch/patch.py points
-// those calls in the game's own scripts at TInput, which passes the real input through
-// unchanged and adds the on-screen controls on top, so the game logic stays 1:1:
+// Touch controls for the iPhone port of Thirstiest Time of the Year (the original game jam build).
+// The game reads keys and the mouse through UnityEngine.Input (its own scripts) and
+// CrossPlatformInputManager (the Standard Assets first-person controller). ci/touch/patch.py points
+// those calls at TInput, which passes the real input through unchanged and adds the on-screen
+// controls on top, so the game logic stays 1:1:
 //   joystick (appears under the thumb, left side) -> "Horizontal" / "Vertical"
-//   drag right side  -> "Mouse X" / "Mouse Y"
-//   USE   -> Space and the left mouse button     TAKE  -> E
-//   SHAKE -> right mouse button (shake the soda)  RUN   -> LeftShift while held
-//   ITEM  -> scroll wheel up (next item)          MENU  -> Escape (back to the menu, as on PC)
-// Also, on the main menu: a GRAPHICS HIGH/LOW switch (on by default: full resolution, anti-aliasing,
-// shadows, ambient occlusion, bloom) and a 120 FPS switch (off by default: 60 fps keeps the phone cool),
-// both saved between launches. The game's PC key hints are reworded for the touch buttons.
-// The controls show only while the game has the cursor locked (gameplay). In menus a tap is
-// a mouse click, as Unity already does with touches. Using a controller hides them; a touch
-// brings them back.
-// Lab: launch argument -labAutoKeys "sec:Key:hold,sec:move:x:y:dur,sec:look:dx:dy:dur,sec:tap:fx:fy".
+//   drag right side -> "Mouse X" / "Mouse Y"
+//   THROW -> left mouse button (throw a Fanta)   USE  -> E (doors, the TV, the front door)
+//   JUMP  -> Space ("Jump")                       RUN  -> LeftShift while held
+//   MENU  -> Escape (open and close the pause menu)
+// This file lives in Assembly-CSharp-firstpass so the first-person controller can see TInput too.
+// The controls show only while the game has the cursor locked (gameplay); while the pause menu is
+// open only MENU shows, so it can be closed again. In menus a tap is a mouse click, as Unity already
+// does with touches.
+// Lab: launch argument -labAutoKeys "sec:Key:hold,sec:move:x:y:dur,sec:look:dx:dy:dur".
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using UnityEngine.Rendering;
-using UnityEngine.Rendering.Universal;
 
 public static class TInput
 {
     internal static readonly HashSet<KeyCode> held = new HashSet<KeyCode>(), down = new HashSet<KeyCode>(), up = new HashSet<KeyCode>();
     internal static Vector2 move, look;
-    internal static float scroll;
-    internal static bool active;   // controls on screen (gameplay)
+    internal static bool active;
 
     static bool Locked => Cursor.lockState == CursorLockMode.Locked;
 
@@ -40,48 +35,67 @@ public static class TInput
             case "Horizontal": return Mathf.Clamp(real + move.x, -1f, 1f);
             case "Vertical": return Mathf.Clamp(real + move.y, -1f, 1f);
             // while playing, touches must not turn into mouse movement; only the look area does
-            case "Mouse X": return (Locked && Input.touchCount > 0 ? 0f : real) + look.x;
-            case "Mouse Y": return (Locked && Input.touchCount > 0 ? 0f : real) + look.y;
+            case "Mouse X": return (Locked && UnityEngine.Input.touchCount > 0 ? 0f : real) + look.x;
+            case "Mouse Y": return (Locked && UnityEngine.Input.touchCount > 0 ? 0f : real) + look.y;
             default: return real;
         }
     }
 
+    static KeyCode ButtonKey(string name)
+    {
+        switch (name)
+        {
+            case "Jump": return KeyCode.Space;
+            case "Fire1": return KeyCode.Mouse0;
+            case "Submit": return KeyCode.Return;
+            case "Cancel": return KeyCode.Escape;
+            default: return KeyCode.None;
+        }
+    }
+    static bool Safe(System.Func<bool> f) { try { return f(); } catch (System.ArgumentException) { return false; } }
+    public static bool GetButton(string n) => Safe(() => UnityEngine.Input.GetButton(n)) || held.Contains(ButtonKey(n));
+    public static bool GetButtonDown(string n) => Safe(() => UnityEngine.Input.GetButtonDown(n)) || down.Contains(ButtonKey(n));
+    public static bool GetButtonUp(string n) => Safe(() => UnityEngine.Input.GetButtonUp(n)) || up.Contains(ButtonKey(n));
+
     public static bool GetKey(KeyCode k) => UnityEngine.Input.GetKey(k) || held.Contains(k);
     public static bool GetKeyDown(KeyCode k) => UnityEngine.Input.GetKeyDown(k) || down.Contains(k);
     public static bool GetKeyUp(KeyCode k) => UnityEngine.Input.GetKeyUp(k) || up.Contains(k);
+    static KeyCode Key(string s) { try { return (KeyCode)System.Enum.Parse(typeof(KeyCode), s, true); } catch { return KeyCode.None; } }
+    public static bool GetKey(string s) => UnityEngine.Input.GetKey(s) || held.Contains(Key(s));
+    public static bool GetKeyDown(string s) => UnityEngine.Input.GetKeyDown(s) || down.Contains(Key(s));
+    public static bool GetKeyUp(string s) => UnityEngine.Input.GetKeyUp(s) || up.Contains(Key(s));
 
-    // A touch is also a left click (Unity's mouse emulation). While playing, that would fire the
-    // "use" action whenever the joystick is touched, so then only the SPACE button clicks.
-    static bool RealMouse => !(Locked && Input.touchCount > 0);
+    // A touch is also a left click (Unity's mouse emulation). While playing, that would throw a
+    // Fanta whenever the joystick is touched, so then only the THROW button clicks.
+    static bool RealMouse => !(Locked && UnityEngine.Input.touchCount > 0);
     public static bool GetMouseButton(int b) => (RealMouse && UnityEngine.Input.GetMouseButton(b)) || held.Contains(KeyCode.Mouse0 + b);
     public static bool GetMouseButtonDown(int b) => (RealMouse && UnityEngine.Input.GetMouseButtonDown(b)) || down.Contains(KeyCode.Mouse0 + b);
     public static bool GetMouseButtonUp(int b) => (RealMouse && UnityEngine.Input.GetMouseButtonUp(b)) || up.Contains(KeyCode.Mouse0 + b);
     public static bool anyKeyDown => UnityEngine.Input.anyKeyDown || down.Count > 0;
     public static Vector3 mousePosition => UnityEngine.Input.mousePosition;
-    public static Vector2 mouseScrollDelta => UnityEngine.Input.mouseScrollDelta + new Vector2(0f, scroll);
+    public static Vector3 acceleration => UnityEngine.Input.acceleration;
     public static int touchCount => UnityEngine.Input.touchCount;
     public static Touch[] touches => UnityEngine.Input.touches;
+    public static Touch GetTouch(int i) => UnityEngine.Input.GetTouch(i);
 }
 
 [DefaultExecutionOrder(-10000)]
 public class TouchControls : MonoBehaviour
 {
-    class Btn { public string label; public KeyCode[] keys; public Vector2 pos; public float r; public bool hold; public RectTransform rt; public Image fill, ring; public int finger = -1; public bool scroll, on; }
+    class Btn { public string label; public KeyCode[] keys; public Vector2 pos; public float r; public RectTransform rt; public Image fill, ring; public int finger = -1; public bool on; }
 
     // look speed: canvas units of drag -> "Mouse X" units (a PC mouse gives about 0.1 per pixel)
-    const float LookSpeed = 0.3f;
+    const float LookSpeed = 0.25f;
 
     readonly List<Btn> btns = new List<Btn>();
-    Canvas menuCanvas;
-    Text gfxText, fpsText;
-    RectTransform gfxRt, fpsRt;
+    Btn menuBtn;
     RectTransform root, stickBase, stickKnob;
     Image stickRing, knobFill;
     Canvas canvas;
     int stickFinger = -1, lookFinger = -1;
     Vector2 stickHome, stickCenter, lastLook;
     float stickRadius;
-    bool hiddenByPad;
+    bool menuOnly;
     readonly List<(float t, string a)> lab = new List<(float, string)>();
     readonly List<(float end, KeyCode k)> labHeld = new List<(float, KeyCode)>();
     Vector2 labMove, labLook; float labMoveEnd, labLookEnd;
@@ -93,68 +107,21 @@ public class TouchControls : MonoBehaviour
     static void Boot()
     {
         FrameRate();
-        ApplyGraphics();
-        UnityEngine.SceneManagement.SceneManager.sceneLoaded += (s, m) => { FrameRate(); ApplyGraphics(); };
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded += (s, m) => FrameRate();
         if (!Application.isMobilePlatform && System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-labTouch") < 0) return;
         var go = new GameObject("TouchControls");
         DontDestroyOnLoad(go);
         go.AddComponent<TouchControls>();
     }
 
-    // The game locks 60 fps (or none, which is 30 on a phone) in each scene's Awake; after that,
-    // run at the screen's own rate: 120 on ProMotion iPhones, 60 elsewhere.
-    public static bool HighGraphics { get => PlayerPrefs.GetInt("ci_gfx_high", 1) == 1; set { PlayerPrefs.SetInt("ci_gfx_high", value ? 1 : 0); PlayerPrefs.Save(); ApplyGraphics(); } }
-    public static bool Fps120 { get => PlayerPrefs.GetInt("ci_fps120", 0) == 1; set { PlayerPrefs.SetInt("ci_fps120", value ? 1 : 0); PlayerPrefs.Save(); FrameRate(); } }
-
-    // HIGH is the look of the PC game; LOW drops the costly parts so the phone stays cool.
-    static void ApplyGraphics()
-    {
-        if (!Application.isMobilePlatform) return;
-        bool hi = HighGraphics;
-        if (GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset a)
-        {
-            a.renderScale = hi ? 1f : 0.7f;
-            a.msaaSampleCount = hi ? 2 : 1;
-            a.shadowDistance = hi ? 40f : 0f;   // 0: no shadow maps at all
-            var feats = typeof(ScriptableRenderer).GetProperty("rendererFeatures", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.GetValue(a.scriptableRenderer) as List<ScriptableRendererFeature>;
-            if (feats != null) foreach (var f in feats) if (f != null && f.GetType().Name.Contains("AmbientOcclusion")) f.SetActive(hi);
-        }
-        foreach (var v in Object.FindObjectsOfType<Volume>(true))
-            if (v.sharedProfile != null && v.sharedProfile.TryGet<Bloom>(out var b)) b.active = hi;
-        foreach (var c in Object.FindObjectsOfType<Camera>(true))
-        {
-            var d = c.GetComponent<UniversalAdditionalCameraData>();
-            if (d != null && d.renderType == CameraRenderType.Base) d.antialiasing = hi ? AntialiasingMode.FastApproximateAntialiasing : AntialiasingMode.None;
-        }
-    }
-
-    // Shown on the main menu only (the cans menu), top right.
-    static bool InMenu() => UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.ToLower().Contains("menu");
-
-    // The game's hints name PC keys; on a phone, name the touch buttons instead.
-    public static string Touchify(string s)
-    {
-        if (!Application.isMobilePlatform || string.IsNullOrEmpty(s) || PlayerPrefs.GetInt("usingGamepad", 0) == 1) return s;
-        s = s.Replace("<i>[ 1 ]</i> AND <i>[ 2 ]</i> OR <i>[ WHEEL ]</i>", "<i>[ ITEM ]</i>")
-             .Replace("<i>[ SPACE ]</i> OR <i>[ LMB ]</i>", "<i>[ USE ]</i>")
-             .Replace("[ SPACE ] OR [ LMB ]", "[ USE ]");
-        foreach (var (k, b) in new[] { ("SPACE", "USE"), ("LMB", "USE"), ("RMB", "SHAKE"), ("E", "TAKE"), ("L SHIFT", "RUN"), ("ESC", "MENU") })
-            s = s.Replace("[ " + k + " ]", "[ " + b + " ]").Replace("[" + k + "]", "[ " + b + " ]").Replace("[ " + k + "]", "[ " + b + " ]");
-        return s;
-    }
-    public const string MenuControlsText = "Here's The  Controls:  <b>LEFT THUMB</b> MOVE,  <b>DRAG RIGHT SIDE</b> LOOK,  [ USE ] <b>USE</b>,  [ SHAKE ] <b>SHAKE SODA</b>,<br>[ TAKE ] <b>TAKE/USE</b>,  [ ITEM ] <b>SELECT ITEMS</b>,  HOLD [ RUN ] <b>RUN</b>";
-
     static void FrameRate()
     {
         if (!Application.isMobilePlatform) return;
-#if UNITY_2022_2_OR_NEWER
-        int hz = Mathf.RoundToInt((float)Screen.currentResolution.refreshRateRatio.value);
-#else
-        int hz = Screen.currentResolution.refreshRate;
-#endif
         QualitySettings.vSyncCount = 0;
-        Application.targetFrameRate = Fps120 ? Mathf.Max(60, hz) : 60;
+        Application.targetFrameRate = 60;
     }
+
+    static bool InMainMenu() => UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.ToLower().Contains("menu");
 
     static Sprite disc, ring;
     static Sprite Make(bool hollow)
@@ -167,8 +134,8 @@ public class TouchControls : MonoBehaviour
             for (int x = 0; x < n; x++)
             {
                 float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(c, c));
-                float a = Mathf.Clamp01(outer - d + 0.5f);                       // anti-aliased outer edge
-                if (hollow) a *= Mathf.Clamp01(d - inner + 0.5f);                 // and inner edge
+                float a = Mathf.Clamp01(outer - d + 0.5f);
+                if (hollow) a *= Mathf.Clamp01(d - inner + 0.5f);
                 px[y * n + x] = new Color32(255, 255, 255, (byte)(a * 255));
             }
         tex.SetPixels32(px);
@@ -198,14 +165,11 @@ public class TouchControls : MonoBehaviour
         knobFill = stickKnob.GetComponent<Image>();
 
         // right-hand cluster around the thumb's resting place, in canvas units from the bottom-right corner
-        AddButton("USE", new Vector2(-205, 205), 120, false, KeyCode.Space, KeyCode.Mouse0);
-        AddButton("TAKE", new Vector2(-435, 140), 80, false, KeyCode.E);
-        AddButton("RUN", new Vector2(-390, 378), 74, true, KeyCode.LeftShift);
-        AddButton("SHAKE", new Vector2(-150, 448), 74, false, KeyCode.Mouse1);
-        var item = AddButton("ITEM", new Vector2(-150, 650), 64, false);   // above SHAKE, clear of the item in your hand
-        item.scroll = true;
-        AddButton("MENU", new Vector2(0, 0), 52, false, KeyCode.Escape);   // top-left, placed in Layout
-        BuildMenuSettings();
+        AddButton("THROW", new Vector2(-205, 205), 120, KeyCode.Mouse0);
+        AddButton("USE", new Vector2(-440, 150), 86, KeyCode.E);
+        AddButton("JUMP", new Vector2(-400, 390), 74, KeyCode.Space);
+        AddButton("RUN", new Vector2(-170, 460), 74, KeyCode.LeftShift);
+        menuBtn = AddButton("MENU", Vector2.zero, 56, KeyCode.Escape);   // top-left, placed in Layout
 
         ParseLab();
         Layout();
@@ -224,9 +188,9 @@ public class TouchControls : MonoBehaviour
         return rt;
     }
 
-    Btn AddButton(string label, Vector2 pos, float r, bool hold, params KeyCode[] keys)
+    Btn AddButton(string label, Vector2 pos, float r, params KeyCode[] keys)
     {
-        var b = new Btn { label = label, keys = keys, pos = pos, r = r, hold = hold };
+        var b = new Btn { label = label, keys = keys, pos = pos, r = r };
         b.rt = MakeImage("Btn " + label, r * 2f, Disc(), FillIdle);
         b.fill = b.rt.GetComponent<Image>();
         b.ring = MakeImage("Ring", r * 2f, Ring(), RingIdle).GetComponent<Image>();
@@ -255,74 +219,15 @@ public class TouchControls : MonoBehaviour
         Rect safe = Screen.safeArea;
         float left = safe.xMin * k + 40f, right = (Screen.width - safe.xMax) * k + 40f, bottom = safe.yMin * k + 30f, top = (Screen.height - safe.yMax) * k + 30f;
         Vector2 size = new Vector2(Screen.width * k, 1080f);
-        stickHome = new Vector2(left + stickRadius + 70f, bottom + stickRadius + 200f);   // above the health bar
+        stickHome = new Vector2(left + stickRadius + 70f, bottom + stickRadius + 90f);
         if (stickFinger < 0) { stickCenter = stickHome; Place(stickBase, stickCenter); }
         foreach (var b in btns)
         {
-            if (b.label == "MENU") Place(b.rt, new Vector2(left + b.r + 10f, size.y - top - b.r));
+            // MENU sits below the to-do list in the top-left corner
+            if (b == menuBtn) Place(b.rt, new Vector2(left + b.r + 10f, size.y - top - b.r - 300f));
             else Place(b.rt, new Vector2(size.x - right + b.pos.x, bottom + b.pos.y));
         }
     }
-
-    void BuildMenuSettings()
-    {
-        var go = new GameObject("MenuSettings", typeof(RectTransform));
-        DontDestroyOnLoad(go);
-        menuCanvas = go.AddComponent<Canvas>();
-        menuCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        menuCanvas.sortingOrder = 32001;
-        var sc = go.AddComponent<CanvasScaler>();
-        sc.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        sc.referenceResolution = new Vector2(1920, 1080);
-        sc.matchWidthOrHeight = 1f;
-        gfxRt = Pill(go.transform, out gfxText);
-        fpsRt = Pill(go.transform, out fpsText);
-        menuCanvas.enabled = false;
-    }
-
-    RectTransform Pill(Transform parent, out Text label)
-    {
-        var bg = new GameObject("Pill", typeof(RectTransform), typeof(Image));
-        var rt = (RectTransform)bg.transform;
-        rt.SetParent(parent, false);
-        rt.sizeDelta = new Vector2(380, 84);
-        rt.anchorMin = rt.anchorMax = Vector2.zero;
-        var img = bg.GetComponent<Image>();
-        img.color = new Color(0.06f, 0.07f, 0.1f, 0.6f);
-        img.raycastTarget = false;
-        label = new GameObject("Label", typeof(RectTransform), typeof(Text), typeof(Shadow)).GetComponent<Text>();
-        label.rectTransform.SetParent(rt, false);
-        label.rectTransform.sizeDelta = rt.sizeDelta;
-        label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        label.fontSize = 34;
-        label.fontStyle = FontStyle.Bold;
-        label.alignment = TextAnchor.MiddleCenter;
-        label.color = Color.white;
-        label.raycastTarget = false;
-        return rt;
-    }
-
-    void MenuSettings(bool show)
-    {
-        if (menuCanvas.enabled != show) menuCanvas.enabled = show;
-        if (!show) return;
-        float k = 1080f / Screen.height;
-        Rect safe = Screen.safeArea;
-        float right = (Screen.width - safe.xMax) * k + 40f, top = (Screen.height - safe.yMax) * k + 30f, w = Screen.width * k;
-        gfxRt.anchoredPosition = new Vector2(w - right - 190f, 1080f - top - 42f);
-        fpsRt.anchoredPosition = new Vector2(w - right - 190f, 1080f - top - 42f - 104f);
-        gfxText.text = "GRAPHICS: " + (HighGraphics ? "HIGH" : "LOW");
-        fpsText.text = "120 FPS: " + (Fps120 ? "ON" : "OFF");
-        foreach (var t in Input.touches)
-        {
-            if (t.phase != TouchPhase.Began) continue;
-            Vector2 p = ToCanvas(t.position);
-            if (Hit(gfxRt, p)) HighGraphics = !HighGraphics;
-            else if (Hit(fpsRt, p)) Fps120 = !Fps120;
-        }
-    }
-
-    static bool Hit(RectTransform rt, Vector2 p) => Mathf.Abs(p.x - rt.anchoredPosition.x) <= rt.sizeDelta.x / 2f + 10f && Mathf.Abs(p.y - rt.anchoredPosition.y) <= rt.sizeDelta.y / 2f + 10f;
 
     static void Place(RectTransform rt, Vector2 p)
     {
@@ -336,31 +241,47 @@ public class TouchControls : MonoBehaviour
     {
         TInput.down.Clear();
         TInput.up.Clear();
-        TInput.scroll = 0f;
         TInput.look = Vector2.zero;
 
         bool playing = Cursor.lockState == CursorLockMode.Locked;
-        var g = UnityEngine.InputSystem.Gamepad.current;   // a controller in use hides the touch controls (G3)
-        if (g != null && (g.leftStick.ReadValue().sqrMagnitude > 0.1f || g.rightStick.ReadValue().sqrMagnitude > 0.1f
-            || g.buttonSouth.isPressed || g.buttonEast.isPressed || g.buttonWest.isPressed || g.buttonNorth.isPressed
-            || g.startButton.isPressed || g.leftTrigger.isPressed || g.rightTrigger.isPressed)) hiddenByPad = true;
-        if (Input.touchCount > 0) hiddenByPad = false;
-        bool show = playing && !hiddenByPad;
-        if (canvas.enabled != show) { canvas.enabled = show; if (!show) ReleaseAll(); }
+        bool inGame = !InMainMenu();
+        bool show = playing && inGame;
+        bool onlyMenu = !playing && inGame && PauseMenuOpen();
+        if (onlyMenu != menuOnly || canvas.enabled != (show || onlyMenu))
+        {
+            ReleaseAll();
+            menuOnly = onlyMenu;
+            canvas.enabled = show || onlyMenu;
+            stickBase.gameObject.SetActive(!onlyMenu);
+            foreach (var b in btns) b.rt.gameObject.SetActive(!onlyMenu || b == menuBtn);
+        }
         TInput.active = show;
-        MenuSettings(!playing && InMenu());
 
-        if (show)
+        if (canvas.enabled)
         {
             Layout();
             foreach (var t in Input.touches) OnTouch(t);
-            // a finger that left without an "ended" event (app switch, alert) must not leave a key held
             foreach (var b in btns)
                 if (b.finger >= 0 && !FingerDown(b.finger)) { b.finger = -1; Press(b, false); }
             if (stickFinger >= 0 && !FingerDown(stickFinger)) StickUp();
             if (lookFinger >= 0 && !FingerDown(lookFinger)) lookFinger = -1;
         }
         RunLab();
+    }
+
+    // The game's pause menu is a CanvasGroup that FPSInteractions shows (menuop). Without a resume
+    // button on it, MENU stays on screen while it is open so it can be closed again.
+    static System.Reflection.FieldInfo menuField;
+    static Component fps;
+    static bool PauseMenuOpen()
+    {
+        if (fps == null)
+        {
+            foreach (var mb in Object.FindObjectsOfType<MonoBehaviour>())
+                if (mb.GetType().Name == "FPSInteractions") { fps = mb; menuField = mb.GetType().GetField("menuop"); break; }
+            if (fps == null) return false;
+        }
+        return menuField != null && (bool)menuField.GetValue(fps);
     }
 
     static bool FingerDown(int id)
@@ -380,15 +301,15 @@ public class TouchControls : MonoBehaviour
         if (t.phase == TouchPhase.Began)
         {
             foreach (var b in btns)
-                if (b.finger < 0 && Vector2.Distance(p, b.rt.anchoredPosition) <= b.r * 1.2f)
+                if (b.finger < 0 && b.rt.gameObject.activeSelf && Vector2.Distance(p, b.rt.anchoredPosition) <= b.r * 1.2f)
                 {
                     b.finger = t.fingerId;
                     Press(b, true);
                     return;
                 }
+            if (menuOnly) return;
             if (stickFinger < 0 && p.x < width * 0.4f)
             {
-                // the stick comes to the thumb (kept fully on screen), so it never needs aiming
                 stickFinger = t.fingerId;
                 stickCenter = new Vector2(Mathf.Max(p.x, stickRadius + 20f), Mathf.Clamp(p.y, stickRadius + 20f, 1080f - stickRadius - 20f));
                 Place(stickBase, stickCenter);
@@ -444,11 +365,12 @@ public class TouchControls : MonoBehaviour
         b.fill.color = on ? FillOn : FillIdle;
         b.ring.color = on ? RingOn : RingIdle;
         b.rt.localScale = Vector3.one * (on ? 0.92f : 1f);
-        if (b.scroll) { if (on) TInput.scroll += 1f; return; }
         foreach (var k in b.keys)
         {
             if (on) { if (TInput.held.Add(k)) TInput.down.Add(k); }
-            else if (TInput.held.Remove(k)) TInput.up.Add(k);
+            // no Escape "up": on PC the first-person controller frees the mouse on Escape-up and a click
+            // takes it back; the pause menu already handles the cursor, so on a phone leave it locked.
+            else if (TInput.held.Remove(k) && k != KeyCode.Escape) TInput.up.Add(k);
         }
     }
 
@@ -469,7 +391,8 @@ public class TouchControls : MonoBehaviour
         foreach (var part in args[i + 1].Split(','))
         {
             int c = part.IndexOf(':');
-            if (c > 0 && float.TryParse(part.Substring(0, c), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var t))
+            float t;
+            if (c > 0 && float.TryParse(part.Substring(0, c), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out t))
                 lab.Add((t, part.Substring(c + 1)));
         }
         Debug.Log("lab: " + lab.Count + " scripted inputs");
@@ -488,8 +411,10 @@ public class TouchControls : MonoBehaviour
             Debug.Log("lab: " + string.Join(":", a));
             if (a[0] == "move") { labMove = new Vector2(F(a[1]), F(a[2])); labMoveEnd = now + F(a[3]); }
             else if (a[0] == "look") { labLook = new Vector2(F(a[1]), F(a[2])); labLookEnd = now + F(a[3]); }
-            else if (System.Enum.TryParse<KeyCode>(a[0], out var k))
+            else
             {
+                KeyCode k;
+                try { k = (KeyCode)System.Enum.Parse(typeof(KeyCode), a[0]); } catch { continue; }
                 if (TInput.held.Add(k)) TInput.down.Add(k);
                 labHeld.Add((now + (a.Length > 1 ? F(a[1]) : 0.15f), k));
             }
