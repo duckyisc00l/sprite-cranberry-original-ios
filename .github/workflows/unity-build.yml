@@ -165,7 +165,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: xcode-project, path: ios }
       - name: Restore run permissions (artifacts drop the executable bit; Xcode's script phases need it)
-        run: chmod -R u+x ios/Il2CppOutputProject/IL2CPP/build/deploy 2>/dev/null; find ios -maxdepth 2 -type f \( -name '*.sh' -o -name 'MapFileParser*' -o -name 'usymtool*' \) -exec chmod u+x {} + ; true
+        run: (chmod -R u+x ios/Il2CppOutputProject/IL2CPP/build/deploy 2>/dev/null || true); (find ios -maxdepth 2 -type f \( -name '*.sh' -o -name 'MapFileParser*' -o -name 'usymtool*' \) -exec chmod u+x {} + || true); ls -l ios/*.sh 2>/dev/null || true
       - name: Build and run in the iPhone Simulator
         if: inputs.mode == 'sim'
         run: |
@@ -242,7 +242,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: xcode-project-sim, path: ios }
       - name: Restore run permissions (artifacts drop the executable bit; Xcode's script phases need it)
-        run: chmod -R u+x ios/Il2CppOutputProject/IL2CPP/build/deploy 2>/dev/null; find ios -maxdepth 2 -type f \( -name '*.sh' -o -name 'MapFileParser*' -o -name 'usymtool*' \) -exec chmod u+x {} + ; true
+        run: (chmod -R u+x ios/Il2CppOutputProject/IL2CPP/build/deploy 2>/dev/null || true); (find ios -maxdepth 2 -type f \( -name '*.sh' -o -name 'MapFileParser*' -o -name 'usymtool*' \) -exec chmod u+x {} + || true); ls -l ios/*.sh 2>/dev/null || true
       - name: Restore IL2CPP's C++ build cache (Bee artifacts, kept between runs)
         uses: actions/cache/restore@v4
         with:
