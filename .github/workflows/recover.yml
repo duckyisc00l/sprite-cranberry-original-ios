@@ -1,0 +1,94 @@
+name: recover
+# Skill steps P8 + C3 + U7 for the original Thirstiest Time of the Year (ElThundercloud, free on itch.io):
+# download the Windows build on the runner, name the Unity version and backend, recover the
+# project with AssetRipper, clean it up for iOS and push it to its own branch (never overwritten).
+# Reports (no game files) go to branch r-recover.
+on:
+  workflow_dispatch:
+    inputs:
+      url: { default: "https://elthundercloud.itch.io/thirstiest-time-of-the-year" }
+permissions:
+  contents: write
+concurrency:
+  group: recover
+  cancel-in-progress: false
+env:
+  GH_TOKEN: ${{ github.token }}
+  BUNDLE_ID: com.duckyisc00l.thirstiest
+  PRODUCT: "Thirstiest Time of the Year"
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the Windows build from itch.io
+        run: |
+          mkdir -p out dl game
+          ITCH_PICK=1 python3 ci/itch/fetch.py "${{ inputs.url }}" dl > out/itch.json || true
+          python3 -c "import json;i=json.load(open('dl/info.json'));print('title:',i.get('title'));print('table:',i.get('table'));print('uploads:',i.get('uploads_on_page') or i.get('uploads_on_download_page'));print('sizes:',i.get('sizes'));print('downloads:',i.get('downloads'));print('errors:',i.get('errors'))" | tee out/itch.txt
+          f=$(ls dl/files/* | head -1); [ -n "$f" ] || { echo "nothing downloaded"; exit 1; }
+          sha256sum "$f" | tee -a out/itch.txt; file "$f" | tee -a out/itch.txt
+          sudo apt-get update -qq >/dev/null && sudo apt-get install -y -q p7zip-full unrar >/dev/null || true
+          case "$f" in *.rar) unrar x -idq -o+ "$f" game/ || 7z x -y -ogame "$f" >/dev/null ;; *) 7z x -y -ogame "$f" >/dev/null ;; esac
+          find game -maxdepth 3 | head -40 | tee out/tree.txt
+          data=$(find game -maxdepth 4 -type d -name '*_Data' | head -1); root=$(dirname "$data")
+          [ -n "$data" ] || { echo "no *_Data folder: not a Unity build"; exit 1; }
+          [ "$root" != game/pc ] && mv "$root" game/pc && root=game/pc && data=game/pc/$(basename "$data")
+          ver=$(strings -n 6 "$data/globalgamemanagers" 2>/dev/null | grep -m1 -oE '^[0-9]{4}\.[0-9]+\.[0-9]+[abfp][0-9]+')
+          [ -n "$ver" ] || ver=$(strings -n 6 "$data/data.unity3d" 2>/dev/null | head -c 64000000 | grep -m1 -oE '[0-9]{4}\.[0-9]+\.[0-9]+[abfp][0-9]+')
+          if [ -f "$data/Managed/Assembly-CSharp.dll" ]; then backend=Mono; elif [ -f "$root/GameAssembly.dll" ]; then backend=IL2CPP; else backend=unknown; fi
+          { echo "game root: $root"; echo "unity: $ver"; echo "backend: $backend"; echo "data files:"; ls -la "$data" | head -40; echo "plugins:"; ls -R "$data/Plugins" 2>/dev/null | head -30; echo "managed:"; ls "$data/Managed" 2>/dev/null; } | tee out/root.txt
+          echo "UNITY_VERSION=$ver" >> $GITHUB_ENV
+          python3 -c "import json,sys; json.dump([{'engine':'Unity','game':'orig','root':sys.argv[1],'backend':sys.argv[2],'unity_version':sys.argv[3]}], open('out/detect.json','w'))" "$root" "$backend" "$ver"
+      - name: Recover with AssetRipper
+        run: bash ci/ripper.sh
+      - name: Clean up for iOS
+        run: |
+          proj="export/orig/ExportedProject"; echo "PROJ=$proj" >> $GITHUB_ENV
+          python3 ci/recover/cleanup.py "$proj" "$UNITY_VERSION" "$BUNDLE_ID" "$PRODUCT" | tee out/cleanup.md
+          echo "files after cleanup: $(find "$proj" -type f | wc -l), size: $(du -sh "$proj" | cut -f1)" | tee -a out/cleanup.md
+          {
+            echo "## Project survey"
+            echo "ProjectVersion: $(head -1 "$proj/ProjectSettings/ProjectVersion.txt")"
+            echo "scenes:"; find "$proj/Assets" -name '*.unity' | sed "s#$proj/##"
+            echo "build scenes:"; grep -A1 "path:" "$proj/ProjectSettings/EditorBuildSettings.asset" | grep path: || true
+            echo "render pipeline assets:"; grep -rlE "m_RenderPipelineSettings|HDRenderPipelineAsset|UniversalRenderPipelineAsset" "$proj/Assets" --include=*.asset | sed "s#$proj/##" | head -20
+            echo "materials: $(find "$proj/Assets" -name '*.mat' | wc -l)"
+            echo "shaders: $(find "$proj/Assets" -name '*.shader' | wc -l), dummy shaders: $(grep -rl DummyShaderTextExporter "$proj/Assets" --include=*.shader | wc -l)"
+            grep -rl DummyShaderTextExporter "$proj/Assets" --include=*.shader | sed "s#$proj/##" | head -30
+            echo "game scripts:"; find "$proj/Assets/Scripts" -name '*.cs' -path '*Assembly-CSharp*' | sed "s#$proj/Assets/Scripts/##"
+            echo "script folders:"; ls "$proj/Assets/Scripts"
+            echo "packages:"; cat "$proj/Packages/manifest.json"
+            echo "## Input the game reads"
+            grep -rhoE "Input\.(GetAxis|GetAxisRaw|GetKey|GetKeyDown|GetKeyUp|GetButton|GetButtonDown|GetButtonUp|GetMouseButton|GetMouseButtonDown|GetMouseButtonUp)\([^)]*\)|Input\.(mousePosition|mouseScrollDelta|anyKey|anyKeyDown)|Cursor\.lockState[^;]*" "$proj/Assets/Scripts" --include=*.cs | sort | uniq -c | sort -rn
+            echo "## Input calls by file"
+            grep -rcE "(^|[^\w.])Input\." "$proj/Assets/Scripts" --include=*.cs | grep -v ':0$' | sed "s#$proj/Assets/Scripts/##"
+            echo "## Input axes (InputManager.asset)"
+            grep -E "m_Name:|positiveButton:|negativeButton:|altPositiveButton:|type:" "$proj/ProjectSettings/InputManager.asset" | head -120
+          } > out/survey.md
+      - name: Commit the cleaned project to branch project-orig (never overwrite)
+        run: |
+          br=project-orig
+          cp -r "$PROJ" /tmp/project
+          cd /tmp/project && git init -q -b "$br" && git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          printf 'Library/\nTemp/\nObj/\nBuild/\nbuild/\nLogs/\nUserSettings/\n*.csproj\n*.sln\n' > .gitignore
+          find . -type f -size +95M -printf '%P\n' > /tmp/big.txt
+          if [ -s /tmp/big.txt ]; then git lfs install --local >/dev/null; while read -r f; do git lfs track "$f"; done < /tmp/big.txt; fi
+          git add -A && git commit -qm "Recovered project (AssetRipper + cleanup)"
+          if git ls-remote --exit-code "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" "refs/heads/$br" >/dev/null; then
+            br="$br-${{ github.run_number }}"; git branch -m "$br"
+          fi
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" "$br"
+          echo "project branch: $br" | tee -a "$GITHUB_WORKSPACE/out/cleanup.md"
+      - name: Keep the scripts for reading (reports branch only gets text)
+        if: always()
+        run: |
+          [ -d "$PROJ/Assets/Scripts" ] && mkdir -p out/scripts && (cd "$PROJ/Assets/Scripts" && find . -path '*Assembly-CSharp/*' -name '*.cs' | tar -cf - -T - | tar -xf - -C "$GITHUB_WORKSPACE/out/scripts") || true
+      - name: Publish reports to branch r-recover
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cp -r out/. /tmp/r/ 2>/dev/null || true
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git checkout --orphan r-recover && git rm -rfq . && rm -rf ci dl game export tools out
+          cp -r /tmp/r/. . && git add -A && git commit -qm "recover ${{ github.run_number }}" && git push -f origin r-recover

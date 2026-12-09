@@ -1,0 +1,37 @@
+name: sim-only
+# Re-run just the iPhone Simulator play test on a Simulator app that an earlier unity-build run already made
+# (no Unity, no Xcode). Use after changing a steps file.
+on:
+  workflow_dispatch:
+    inputs:
+      from_run: { description: "run id that uploaded the Simulator app", required: true }
+      app_artifact: { default: unity-sim-app }
+      steps_file: { default: ci/sim/steps/Original.txt }
+      axe_version: { default: v1.6.0 }
+      wait: { default: "60" }
+      runner: { default: macos-15, description: "macos-15 (Apple chip) or macos-15-intel" }
+permissions: { contents: write, actions: read }
+jobs:
+  sim:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 75
+    env: { GH_TOKEN: "${{ github.token }}", SIM_AXE_VERSION: "${{ inputs.axe_version }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the iPhone Simulator ready in the background (boot, AXe, tools)
+        run: (SIM_PREP_BOOT=1 nohup ci/sim/prep.sh > /dev/null 2>&1 &)
+      - uses: actions/download-artifact@v4
+        with: { name: "${{ inputs.app_artifact }}", path: simapp, run-id: "${{ inputs.from_run }}", github-token: "${{ github.token }}" }
+      - name: Simulator run
+        env: { STEPS: "${{ inputs.steps_file }}", WAIT: "${{ inputs.wait }}" }
+        run: ci/sim/run-zip.sh simapp/app.zip out/sim "$WAIT" "$STEPS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: sim-logs, path: out/sim }
+      - name: Publish the logs to branch r-sim-only
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cp -r out/sim/. /tmp/r/ 2>/dev/null || true
+          git config user.name lab-bot && git config user.email lab-bot@users.noreply.github.com
+          git checkout --orphan r-sim-only && git rm -rfq . && rm -rf ci simapp out
+          cp -r /tmp/r/. . && git add -A && git commit -qm "sim-only ${{ github.run_number }} (from run ${{ inputs.from_run }})" && git push -f origin r-sim-only
