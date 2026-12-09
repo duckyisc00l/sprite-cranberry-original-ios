@@ -50,6 +50,8 @@ for dom in com.apple.keyboard.ContinuousPath com.apple.Preferences; do
   xcrun simctl spawn "$UDID" defaults write "$dom" KeyboardContinuousPathEnabled -bool false 2>/dev/null; done
 fi
 export SIMCTL_CHILD_NSUnbufferedIO=YES   # passed to the app: Foundation output not held back
+# a steps file may come with <name>.env: SIMCTL_CHILD_* settings passed to the app (lab scripts)
+[ -n "$STEPS" ] && [ -f "${STEPS%.txt}.env" ] && { set -a; . "${STEPS%.txt}.env"; set +a; echo "env: $(grep -o "^SIMCTL_CHILD_[A-Z_]*" "${STEPS%.txt}.env" | tr "\n" " ")" >> "$OUT/sim.md"; }
 # let the home screen finish starting, or the first launch is refused too (not needed if it booted long ago)
 since=15; [ "$PREPBOOT" = 1 ] && since=$(( $(date +%s) - $(cat "$PREP/boot.done") ))
 [ "$since" -lt 15 ] && sleep $(( 15 - since ))
@@ -270,6 +272,7 @@ tail -40 "$OUT/sim-console.log" >> "$OUT/sim.md" 2>/dev/null
 echo "## app's system log (last lines, full in sim-applog.log)" >> "$OUT/sim.md"; tail -25 "$OUT/sim-applog.log" >> "$OUT/sim.md"
 PH "logs read, done"
 { echo "## where the time went"; cat "$OUT/sim-timing.txt"; [ -f "$PREP/prep.log" ] && { echo "### prep.sh (background, from job start)"; cat "$PREP/prep.log"; }; } >> "$OUT/sim.md"
+grep -h "lab:" "$OUT/sim-console.log" > "$OUT/lab.txt" 2>/dev/null; [ -s "$OUT/lab.txt" ] || rm -f "$OUT/lab.txt"
 # one summary line at the top of sim.md
 crashes=$(grep -c '^## crash report' "$OUT/sim.md")
 running=$( [ "$ok" = 0 ] && echo 'still running' || echo 'NOT running')

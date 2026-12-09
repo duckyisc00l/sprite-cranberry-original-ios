@@ -1,40 +1,30 @@
-# Thirstiest Time of the Year, the original jam build (Unity, landscape; needs axe_version v1.6.0).
-# Points are portrait (375x667): a landscape point (lx, ly) from the top left of the game's view
-# is (x = 375 - ly, y = lx). Touch buttons (bottom right): THROW (82, 582), USE (62, 500),
-# JUMP (145, 514), RUN (170, 594); MENU top left (241, 37).
+# Thirstiest Time of the Year (original), iPhone SE landscape. Portrait points: landscape (lx, ly) -> (375 - ly, lx).
+# Original.env runs a scripted play-through (times from when the house loads): jump, open the front door,
+# start the ghost, pick up Fantas, throw one at the ghost, reach the gas station. These steps tap the real
+# on-screen buttons too, take screenshots, then press Exit on the main menu and start the app again.
 wait 8
 shot 0-menu
-# Main menu is a column on the left: title, Play (272, 110), Volume, Sensitivity, Exit (97, 110)
 hold 272 110 0.3
-wait 14
+wait 6
 shot 1-house
-# floating stick on the left: walk forward (thumb up on screen = larger x here)
-swipe 115 150 195 150
-swipe 115 150 195 150
-swipe 115 150 195 150
+hold 62 500 0.3
 wait 1
-shot 2-walked
-# look: drag on the right side (sideways, then up)
-swipe 185 430 185 560
-swipe 185 430 185 560
-wait 1
-shot 3-looked
-# USE (E), JUMP, THROW
-hold 62 500 0.4
-wait 1
-shot 4-use
 hold 145 514 0.2
 wait 1
-shot 5-jump
 hold 82 582 0.2
-wait 2
-shot 6-throw
-# MENU opens the pause menu (only MENU stays on screen), then closes it
-hold 241 37 0.2
-wait 2
-shot 7-pause
-hold 241 37 0.2
-wait 2
-shot 8-resumed
+wait 3
+shot 2-door
+wait 6
+shot 3-ghost
+wait 5
+shot 4-throw
+wait 4
+shot 5-win
+wait 32
+shot 6-menu-again
+hold 97 110 0.3
+wait 4
+shot 7-after-exit
+relaunch
 wait 12
-shot 9-later
+shot 8-relaunched
