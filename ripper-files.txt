@@ -1,0 +1,2 @@
+ar/compile_time.txt
+ar/AssetRipper.GUI.Free

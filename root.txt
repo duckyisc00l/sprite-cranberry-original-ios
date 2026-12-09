@@ -1,0 +1,161 @@
+game root: game/pc
+unity: 2018.2.18f1
+backend: Mono
+data files:
+total 385692
+drwxr-xr-x 5 runner runner      4096 Jan  1  2019 .
+drwxr-xr-x 4 runner runner      4096 Jan  1  2019 ..
+drwxr-xr-x 4 runner runner      4096 Jan  1  2019 GI
+drwxr-xr-x 2 runner runner     12288 Jan  1  2019 Managed
+drwxr-xr-x 2 runner runner      4096 Jan  1  2019 Resources
+-rw-r--r-- 1 runner runner        41 Jan  1  2019 app.info
+-rw-r--r-- 1 runner runner        68 Jan  1  2019 boot.config
+-rw-r--r-- 1 runner runner     40416 Jan  1  2019 globalgamemanagers
+-rw-r--r-- 1 runner runner     43416 Jan  1  2019 globalgamemanagers.assets
+-rw-r--r-- 1 runner runner     46592 Jan  1  2019 level0
+-rw-r--r-- 1 runner runner    174976 Jan  1  2019 level0.resS
+-rw-r--r-- 1 runner runner  38341692 Jan  1  2019 level1
+-rw-r--r-- 1 runner runner   2814724 Jan  1  2019 resources.assets
+-rw-r--r-- 1 runner runner   1403536 Jan  1  2019 resources.assets.resS
+-rw-r--r-- 1 runner runner   8849416 Jan  1  2019 sharedassets0.assets
+-rw-r--r-- 1 runner runner   8421452 Jan  1  2019 sharedassets0.assets.resS
+-rw-r--r-- 1 runner runner   3265632 Jan  1  2019 sharedassets0.resource
+-rw-r--r-- 1 runner runner  22751800 Jan  1  2019 sharedassets1.assets
+-rw-r--r-- 1 runner runner 301949428 Jan  1  2019 sharedassets1.assets.resS
+-rw-r--r-- 1 runner runner   6781544 Jan  1  2019 sharedassets1.resource
+plugins:
+managed:
+Assembly-CSharp-firstpass.dll
+Assembly-CSharp.dll
+Mono.Security.dll
+NavMeshComponents.dll
+System.Core.dll
+System.dll
+Unity.TextMeshPro.dll
+UnityEngine.AIModule.dll
+UnityEngine.AIModule.xml
+UnityEngine.ARModule.dll
+UnityEngine.ARModule.xml
+UnityEngine.AccessibilityModule.dll
+UnityEngine.AccessibilityModule.xml
+UnityEngine.Analytics.dll
+UnityEngine.AnimationModule.dll
+UnityEngine.AnimationModule.xml
+UnityEngine.AssetBundleModule.dll
+UnityEngine.AssetBundleModule.xml
+UnityEngine.AudioModule.dll
+UnityEngine.AudioModule.xml
+UnityEngine.BaselibModule.dll
+UnityEngine.BaselibModule.xml
+UnityEngine.ClothModule.dll
+UnityEngine.ClothModule.xml
+UnityEngine.CloudWebServicesModule.dll
+UnityEngine.CloudWebServicesModule.xml
+UnityEngine.ClusterInputModule.dll
+UnityEngine.ClusterInputModule.xml
+UnityEngine.ClusterRendererModule.dll
+UnityEngine.ClusterRendererModule.xml
+UnityEngine.CoreModule.dll
+UnityEngine.CoreModule.xml
+UnityEngine.CrashReportingModule.dll
+UnityEngine.CrashReportingModule.xml
+UnityEngine.DirectorModule.dll
+UnityEngine.DirectorModule.xml
+UnityEngine.FacebookModule.dll
+UnityEngine.FacebookModule.xml
+UnityEngine.FileSystemHttpModule.dll
+UnityEngine.FileSystemHttpModule.xml
+UnityEngine.GameCenterModule.dll
+UnityEngine.GameCenterModule.xml
+UnityEngine.GridModule.dll
+UnityEngine.GridModule.xml
+UnityEngine.HotReloadModule.dll
+UnityEngine.HotReloadModule.xml
+UnityEngine.IMGUIModule.dll
+UnityEngine.IMGUIModule.xml
+UnityEngine.ImageConversionModule.dll
+UnityEngine.ImageConversionModule.xml
+UnityEngine.InputModule.dll
+UnityEngine.InputModule.xml
+UnityEngine.JSONSerializeModule.dll
+UnityEngine.JSONSerializeModule.xml
+UnityEngine.LocalizationModule.dll
+UnityEngine.LocalizationModule.xml
+UnityEngine.Networking.dll
+UnityEngine.ParticleSystemModule.dll
+UnityEngine.ParticleSystemModule.xml
+UnityEngine.ParticlesLegacyModule.dll
+UnityEngine.ParticlesLegacyModule.xml
+UnityEngine.PerformanceReportingModule.dll
+UnityEngine.PerformanceReportingModule.xml
+UnityEngine.Physics2DModule.dll
+UnityEngine.Physics2DModule.xml
+UnityEngine.PhysicsModule.dll
+UnityEngine.PhysicsModule.xml
+UnityEngine.ProfilerModule.dll
+UnityEngine.ProfilerModule.xml
+UnityEngine.ScreenCaptureModule.dll
+UnityEngine.ScreenCaptureModule.xml
+UnityEngine.SharedInternalsModule.dll
+UnityEngine.SharedInternalsModule.xml
+UnityEngine.SpatialTracking.dll
+UnityEngine.SpriteMaskModule.dll
+UnityEngine.SpriteMaskModule.xml
+UnityEngine.SpriteShapeModule.dll
+UnityEngine.SpriteShapeModule.xml
+UnityEngine.StandardEvents.dll
+UnityEngine.StreamingModule.dll
+UnityEngine.StreamingModule.xml
+UnityEngine.StyleSheetsModule.dll
+UnityEngine.StyleSheetsModule.xml
+UnityEngine.SubstanceModule.dll
+UnityEngine.SubstanceModule.xml
+UnityEngine.TLSModule.dll
+UnityEngine.TLSModule.xml
+UnityEngine.TerrainModule.dll
+UnityEngine.TerrainModule.xml
+UnityEngine.TerrainPhysicsModule.dll
+UnityEngine.TerrainPhysicsModule.xml
+UnityEngine.TextRenderingModule.dll
+UnityEngine.TextRenderingModule.xml
+UnityEngine.TilemapModule.dll
+UnityEngine.TilemapModule.xml
+UnityEngine.Timeline.dll
+UnityEngine.TimelineModule.dll
+UnityEngine.TimelineModule.xml
+UnityEngine.UI.dll
+UnityEngine.UIElementsModule.dll
+UnityEngine.UIElementsModule.xml
+UnityEngine.UIModule.dll
+UnityEngine.UIModule.xml
+UnityEngine.UNETModule.dll
+UnityEngine.UNETModule.xml
+UnityEngine.UmbraModule.dll
+UnityEngine.UmbraModule.xml
+UnityEngine.UnityAnalyticsModule.dll
+UnityEngine.UnityAnalyticsModule.xml
+UnityEngine.UnityConnectModule.dll
+UnityEngine.UnityConnectModule.xml
+UnityEngine.UnityWebRequestAssetBundleModule.dll
+UnityEngine.UnityWebRequestAssetBundleModule.xml
+UnityEngine.UnityWebRequestAudioModule.dll
+UnityEngine.UnityWebRequestAudioModule.xml
+UnityEngine.UnityWebRequestModule.dll
+UnityEngine.UnityWebRequestModule.xml
+UnityEngine.UnityWebRequestTextureModule.dll
+UnityEngine.UnityWebRequestTextureModule.xml
+UnityEngine.UnityWebRequestWWWModule.dll
+UnityEngine.UnityWebRequestWWWModule.xml
+UnityEngine.VRModule.dll
+UnityEngine.VRModule.xml
+UnityEngine.VehiclesModule.dll
+UnityEngine.VehiclesModule.xml
+UnityEngine.VideoModule.dll
+UnityEngine.VideoModule.xml
+UnityEngine.WindModule.dll
+UnityEngine.WindModule.xml
+UnityEngine.XRModule.dll
+UnityEngine.XRModule.xml
+UnityEngine.dll
+UnityEngine.xml
+mscorlib.dll

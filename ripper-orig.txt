@@ -1,0 +1,103 @@
+load 302 (form) 
+export 302 (form) 
+backend: Mono
+seconds: 12
+project: /home/runner/work/sprite-cranberry-original-ios/sprite-cranberry-original-ios/export/orig/ExportedProject
+files: 1595
+scenes: 2
+textures: 164
+audio: 16
+all .cs by folder:
+     91 Scripts/Unity.TextMeshPro
+     74 Scripts/Assembly-CSharp
+     52 Scripts/UnityEngine.StandardEvents
+     21 Plugins/Assembly-CSharp-firstpass
+     20 Scripts/UnityEngine.Analytics
+      6 Scripts/NavMeshComponents
+      1 Scripts/System.Runtime.InteropServices
+      1 Scripts/System.Runtime.CompilerServices.Unsafe
+all .dll: 0 
+game scripts (.cs under Assets/Scripts): 245
+script folders: Assembly-CSharp NavMeshComponents System.Runtime.CompilerServices.Unsafe System.Runtime.InteropServices Unity.TextMeshPro UnityEngine.Analytics UnityEngine.StandardEvents 
+stub bodies (throw null / NotImplemented): 0
+ProjectVersion: m_EditorVersion: 2018.2.18f1
+packages: com.unity.modules.ai com.unity.modules.animation com.unity.modules.assetbundle com.unity.modules.audio com.unity.modules.cloth com.unity.modules.director com.unity.modules.imageconversion com.unity.modules.imgui com.unity.modules.jsonserialize com.unity.modules.particlesystem com.unity.modules.physics com.unity.modules.physics2d com.unity.modules.screencapture com.unity.modules.terrain com.unity.modules.terrainphysics com.unity.modules.tilemap com.unity.modules.ui com.unity.modules.uielements com.unity.modules.umbra com.unity.modules.unityanalytics com.unity.modules.unitywebrequest com.unity.modules.unitywebrequestassetbundle com.unity.modules.unitywebrequestaudio com.unity.modules.unitywebrequesttexture com.unity.modules.unitywebrequestwww com.unity.modules.vehicles com.unity.modules.video com.unity.modules.vr com.unity.modules.wind com.unity.modules.xr
+android plugins: 
+--- sample script (first 60 lines of the biggest game script)
+/home/runner/work/sprite-cranberry-original-ios/sprite-cranberry-original-ios/export/orig/ExportedProject/Assets/Scripts/Assembly-CSharp/Enemy.cs
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.AI;
+using UnityStandardAssets.Characters.FirstPerson;
+
+public class Enemy : MonoBehaviour
+{
+	public float runspeed = 3.5f;
+
+	private NavMeshAgent enemy;
+
+	public GameObject player;
+
+	public bool canMove = true;
+
+	public GameObject patrolPoints;
+
+	public bool stunned;
+
+	public bool patroling;
+
+	public bool locked;
+
+	public bool breaking;
+
+	public bool cinematic;
+
+	public GameObject doorToBreak;
+
+	public GameObject[] doors;
+
+	private Transform patrolPoint;
+
+	[Header("Vision")]
+	public float viewRadius;
+
+	[Range(0f, 360f)]
+	public float viewAngle;
+
+	public LayerMask target;
+
+	[Header("Audio")]
+	public AudioClip[] presence;
+
+	public AudioClip kill;
+
+	public AudioClip attack;
+
+	public AudioClip doorBreak;
+
+	public AudioClip knock;
+
+	public AudioClip down;
+
+	public bool mad;
+
+	private Animator controller;
+
+--- server log lines for this game (errors, warnings, scripting)
+General : ScriptContentLevel: Level2
+General : ScriptExportMode: Decompiled
+General : ScriptLanguageVersion: AutoSafe
+Import : Files use the 'Mono' scripting backend.
+Import : During Mono initialization, found 74 assemblies
+Processing : Processing Scriptable Object Groups
+Import : Assembly 'NavMeshComponentsPlaymodeTests' hasn't been found
+Import : Assembly 'Unity.TextMeshPro.Tests' hasn't been found
+Import : Assembly 'UnityEngine.Advertisements' hasn't been found
+ExportProgress : (197/610) Exporting '_Wolf Loganwarning_stic'
+ExportProgress : (604/610) Exporting 'ScriptExportCollection'
+Export : Exporting scripts...
+Export : Decompiling Assembly-CSharp-firstpass
+Export : Decompiling Assembly-CSharp
+Export : Saving game assemblies...

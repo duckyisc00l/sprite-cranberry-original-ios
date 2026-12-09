@@ -1,0 +1,8 @@
+title: Thirstiest Time of the Year by ElThundercloud
+table: {'Status': 'Prototype', 'Platforms': 'Windows', 'Rating': 'Rated 4.3 out of 5 stars                           (114  total ratings )', 'Author': 'ElThundercloud', 'Tags': 'Christmas ,  Horror ,  Unity', 'Jams': 'SCREAM SEASON'}
+uploads: [{'id': '1210514', 'name': 'ThirstiestTimeOfTheYear_0.0.4.rar'}]
+sizes: ['123 MB']
+downloads: [{'name': 'ThirstiestTimeOfTheYear_0.0.4.rar', 'bytes': 129469069, 'path': 'dl/files/ThirstiestTimeOfTheYear_0.0.4.rar'}]
+errors: None
+f3f12fd41c91599f004740820f0ae3c982084701ec30f7ab417166b0020773a1  dl/files/ThirstiestTimeOfTheYear_0.0.4.rar
+dl/files/ThirstiestTimeOfTheYear_0.0.4.rar: RAR archive data, v4, os: Win32

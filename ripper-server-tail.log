@@ -1,0 +1,60 @@
+ExportProgress : (564/610) Exporting 'LDR_LLL1_25'
+ExportProgress : (565/610) Exporting 'LDR_LLL1_14'
+ExportProgress : (566/610) Exporting 'graingen'
+ExportProgress : (567/610) Exporting 'blur'
+ExportProgress : (568/610) Exporting 'fxaa'
+ExportProgress : (569/610) Exporting 'fog'
+ExportProgress : (570/610) Exporting 'standard-glow'
+ExportProgress : (571/610) Exporting 'glowreplace'
+ExportProgress : (572/610) Exporting 'bloom'
+ExportProgress : (573/610) Exporting 'screenspacereflection'
+ExportProgress : (574/610) Exporting 'glowcmdshader'
+ExportProgress : (575/610) Exporting 'motionblur'
+ExportProgress : (576/610) Exporting 'builtindebugviews'
+ExportProgress : (577/610) Exporting 'blit'
+ExportProgress : (578/610) Exporting 'eyeadaptation'
+ExportProgress : (579/610) Exporting 'uber'
+ExportProgress : (580/610) Exporting 'depthoffield'
+ExportProgress : (581/610) Exporting 'lutgen'
+ExportProgress : (582/610) Exporting 'glowcomposite'
+ExportProgress : (583/610) Exporting 'ambientocclusion'
+ExportProgress : (584/610) Exporting 'taa'
+ExportProgress : (585/610) Exporting 'LICENSE'
+ExportProgress : (586/610) Exporting 'COPYING'
+ExportProgress : (587/610) Exporting 'EyeHistogram'
+ExportProgress : (588/610) Exporting 'Tonemapping'
+ExportProgress : (589/610) Exporting 'TAA'
+ExportProgress : (590/610) Exporting 'ColorGrading'
+ExportProgress : (591/610) Exporting 'AmbientOcclusion'
+ExportProgress : (592/610) Exporting 'FXAA3'
+ExportProgress : (593/610) Exporting 'Bloom'
+ExportProgress : (594/610) Exporting 'ScreenSpaceRaytrace'
+ExportProgress : (595/610) Exporting 'UberSecondPass'
+ExportProgress : (596/610) Exporting 'ACES'
+ExportProgress : (597/610) Exporting 'MotionBlur'
+ExportProgress : (598/610) Exporting 'EyeAdaptation'
+ExportProgress : (599/610) Exporting 'DepthOfField'
+ExportProgress : (600/610) Exporting 'Common'
+ExportProgress : (601/610) Exporting 'DiskKernels'
+ExportProgress : (602/610) Exporting 'Crosshair 1'
+ExportProgress : (603/610) Exporting 'default_sprite'
+ExportProgress : (604/610) Exporting 'ScriptExportCollection'
+Export : Exporting scripts...
+Export : Decompiling UnityEngine.StandardEvents
+Export : Decompiling Assembly-CSharp-firstpass
+Export : Decompiling UnityEngine.Analytics
+Export : Decompiling Unity.TextMeshPro
+Export : Decompiling NavMeshComponents
+Export : Decompiling Assembly-CSharp
+Export : Decompiling System.Runtime.CompilerServices.Unsafe
+Export : Decompiling System.Runtime.InteropServices
+ExportProgress : (605/610) Exporting 'EditorBuildSettings'
+ExportProgress : (606/610) Exporting 'EditorSettings'
+ExportProgress : (607/610) Exporting 'LightingData'
+ExportProgress : (608/610) Exporting 'House (SceneAsset)'
+ExportProgress : (609/610) Exporting 'LightingData'
+ExportProgress : (610/610) Exporting 'MainMenu (SceneAsset)'
+Export : Finished exporting assets
+Export : Saving game assemblies...
+Export : Finished post-export
+General : Data was reset.
