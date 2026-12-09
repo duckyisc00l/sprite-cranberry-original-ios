@@ -4,8 +4,8 @@
 # JUMP (145, 514), RUN (170, 594); MENU top left (241, 37).
 wait 8
 shot 0-menu
-# Play, in the left column of the main menu (first guess; adjusted after the first screenshot)
-hold 250 370 0.3
+# Main menu is a column on the left: title, Play (272, 110), Volume, Sensitivity, Exit (97, 110)
+hold 272 110 0.3
 wait 14
 shot 1-house
 # floating stick on the left: walk forward (thumb up on screen = larger x here)
