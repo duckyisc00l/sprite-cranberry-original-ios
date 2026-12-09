@@ -32,6 +32,16 @@ public class MainMenuSettings : MonoBehaviour
 
 	public void exitgame()
 	{
+		// iOS ignores Application.Quit, so the port closes the app itself (iPhone port)
+#if UNITY_IOS && !UNITY_EDITOR
+		PlayerPrefs.Save();
+		ThirstiestExitApp();
+#endif
 		Application.Quit();
 	}
+
+#if UNITY_IOS && !UNITY_EDITOR
+	[System.Runtime.InteropServices.DllImport("__Internal")]
+	private static extern void ThirstiestExitApp();
+#endif
 }

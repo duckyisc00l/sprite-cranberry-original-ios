@@ -12,7 +12,11 @@
 // The controls show only while the game has the cursor locked (gameplay); while the pause menu is
 // open only MENU shows, so it can be closed again. In menus a tap is a mouse click, as Unity already
 // does with touches.
-// Lab: launch argument -labAutoKeys "sec:Key:hold,sec:move:x:y:dur,sec:look:dx:dy:dur".
+// Lab (Simulator tests only; nothing here runs in normal play): launch argument -labAutoKeys, or the
+// environment variable LAB_AUTO (times counted from when the House scene loads), holds a script of
+// "sec:Key:hold", "sec:move:x:y:dur", "sec:look:dx:dy:dur", "sec:near:Object:dist[:dx:dz]" (stand that far
+// from an object with a clear view of it and face it), "sec:aim:Object", "sec:tpto:Object" (stand in
+// it). LAB_TRACE=1 logs the game's state every second and each button press.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -267,6 +271,7 @@ public class TouchControls : MonoBehaviour
             if (lookFinger >= 0 && !FingerDown(lookFinger)) lookFinger = -1;
         }
         RunLab();
+        Trace();
     }
 
     // The game's pause menu is a CanvasGroup that FPSInteractions shows (menuop). Without a resume
@@ -382,13 +387,36 @@ public class TouchControls : MonoBehaviour
         TInput.move = Vector2.zero;
     }
 
-    // ---- lab hooks (Simulator tests): -labAutoKeys "sec:Key:hold,sec:move:x:y:dur,sec:look:dx:dy:dur"
+    // ---- lab hooks (Simulator tests only) ----
+    float labZero = -1f;     // lab clock start: launch for -labAutoKeys, House load for LAB_AUTO
+    bool labFromScene, trace;
+    float nextTrace, yProbeEnd;
+
     void ParseLab()
     {
+        string script = null;
         var args = System.Environment.GetCommandLineArgs();
         int i = System.Array.IndexOf(args, "-labAutoKeys");
-        if (i < 0 || i + 1 >= args.Length) return;
-        foreach (var part in args[i + 1].Split(','))
+        if (i >= 0 && i + 1 < args.Length) { script = args[i + 1]; labZero = 0f; }
+        else
+        {
+            script = System.Environment.GetEnvironmentVariable("LAB_AUTO");
+            labFromScene = !string.IsNullOrEmpty(script);
+        }
+        trace = System.Environment.GetEnvironmentVariable("LAB_TRACE") == "1";
+        if (trace || labFromScene)
+        {
+            Application.SetStackTraceLogType(LogType.Log, StackTraceLogType.None);
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded += (sc, m) =>
+            {
+                Debug.Log("lab: scene " + sc.name + " at " + Time.realtimeSinceStartup.ToString("0.0"));
+                if (labFromScene && labZero < 0f && !sc.name.ToLower().Contains("menu")) labZero = Time.realtimeSinceStartup;
+                if (!sc.name.ToLower().Contains("menu")) StartCoroutine(NavCheck());
+            };
+            Debug.Log("lab: quality " + QualitySettings.names[QualitySettings.GetQualityLevel()] + " pixel lights " + QualitySettings.pixelLightCount + " aa " + QualitySettings.antiAliasing);
+        }
+        if (string.IsNullOrEmpty(script)) return;
+        foreach (var part in script.Split(','))
         {
             int c = part.IndexOf(':');
             float t;
@@ -402,26 +430,192 @@ public class TouchControls : MonoBehaviour
 
     void RunLab()
     {
-        float now = Time.realtimeSinceStartup;
+        if (labZero < 0f) return;
+        float now = Time.realtimeSinceStartup, t = now - labZero;
         for (int i = lab.Count - 1; i >= 0; i--)
         {
-            if (lab[i].t > now) continue;
+            if (lab[i].t > t) continue;
             var a = lab[i].a.Split(':');
             lab.RemoveAt(i);
-            Debug.Log("lab: " + string.Join(":", a));
-            if (a[0] == "move") { labMove = new Vector2(F(a[1]), F(a[2])); labMoveEnd = now + F(a[3]); }
-            else if (a[0] == "look") { labLook = new Vector2(F(a[1]), F(a[2])); labLookEnd = now + F(a[3]); }
-            else
+            Debug.Log("lab: t=" + t.ToString("0.0") + " " + string.Join(":", a));
+            try
             {
-                KeyCode k;
-                try { k = (KeyCode)System.Enum.Parse(typeof(KeyCode), a[0]); } catch { continue; }
-                if (TInput.held.Add(k)) TInput.down.Add(k);
-                labHeld.Add((now + (a.Length > 1 ? F(a[1]) : 0.15f), k));
+                if (a[0] == "move") { labMove = new Vector2(F(a[1]), F(a[2])); labMoveEnd = now + F(a[3]); }
+                else if (a[0] == "look") { labLook = new Vector2(F(a[1]), F(a[2])); labLookEnd = now + F(a[3]); }
+                else if (a[0] == "near") Near(a[1], F(a[2]), a.Length > 4 ? new Vector2(F(a[3]), F(a[4])) : Vector2.zero);
+                else if (a[0] == "aim") Aim(a[1]);
+                else if (a[0] == "tpto") TpTo(a[1]);
+                else
+                {
+                    KeyCode k = (KeyCode)System.Enum.Parse(typeof(KeyCode), a[0]);
+                    if (TInput.held.Add(k)) TInput.down.Add(k);
+                    labHeld.Add((now + (a.Length > 1 ? F(a[1]) : 0.15f), k));
+                }
             }
+            catch (System.Exception e) { Debug.Log("lab: failed " + string.Join(":", a) + " " + e.Message); }
         }
         for (int i = labHeld.Count - 1; i >= 0; i--)
             if (labHeld[i].end <= now) { if (TInput.held.Remove(labHeld[i].k)) TInput.up.Add(labHeld[i].k); labHeld.RemoveAt(i); }
         if (now < labMoveEnd) TInput.move = labMove; else if (labMoveEnd > 0) { TInput.move = Vector2.zero; labMoveEnd = 0; }
         if (now < labLookEnd) TInput.look += labLook * Time.deltaTime;
+    }
+
+    static UnityStandardAssets.Characters.FirstPerson.FirstPersonController Player() =>
+        Object.FindObjectOfType<UnityStandardAssets.Characters.FirstPerson.FirstPersonController>();
+
+    static GameObject Obj(string name)
+    {
+        var go = GameObject.Find(name);
+        if (go == null) foreach (var t in Resources.FindObjectsOfTypeAll<Transform>()) if (t.name == name && t.gameObject.scene.IsValid()) { go = t.gameObject; break; }
+        if (go == null) throw new System.Exception("no object " + name);
+        return go;
+    }
+
+    static Vector3 Center(GameObject go)
+    {
+        var r = go.GetComponentInChildren<Renderer>();
+        if (r != null) return r.bounds.center;
+        var c = go.GetComponentInChildren<Collider>();
+        return c != null ? c.bounds.center : go.transform.position;
+    }
+
+    static int SolidMask()
+    {
+        int m = ~0;
+        foreach (var n in new[] { "Player", "Ignore Raycast" }) { int l = LayerMask.NameToLayer(n); if (l >= 0) m &= ~(1 << l); }
+        return m;
+    }
+
+    static bool Ground(Vector3 from, out float y)
+    {
+        RaycastHit h;
+        if (Physics.Raycast(from, Vector3.down, out h, 6f, SolidMask(), QueryTriggerInteraction.Ignore)) { y = h.point.y; return true; }
+        y = 0f; return false;
+    }
+
+    static void Place(Vector3 feet)
+    {
+        var p = Player();
+        var cc = p.GetComponent<CharacterController>();
+        cc.enabled = false;
+        p.transform.position = feet + Vector3.up * (cc.height / 2f - cc.center.y + 0.05f);
+        cc.enabled = true;
+    }
+
+    static void Face(Vector3 target)
+    {
+        var p = Player();
+        var cam = Camera.main.transform;
+        Vector3 d = target - cam.position;
+        float yaw = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg;
+        float pitch = -Mathf.Atan2(d.y, new Vector2(d.x, d.z).magnitude) * Mathf.Rad2Deg;
+        p.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+        cam.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+        p.m_MouseLook.Init(p.transform, cam);
+    }
+
+    void Aim(string name) { Face(Center(Obj(name))); }
+
+    void TpTo(string name)
+    {
+        var go = Obj(name);
+        var col = go.GetComponent<Collider>();
+        Vector3 c = col != null ? col.bounds.center : go.transform.position;
+        float top = col != null ? col.bounds.max.y + 0.5f : c.y + 2f, y;
+        if (!Ground(new Vector3(c.x, top, c.z), out y)) y = c.y;
+        Place(new Vector3(c.x, y, c.z));
+        Debug.Log("lab: stood in " + name + " at " + Player().transform.position);
+    }
+
+    // Stand dist metres from an object where the player fits and the eye sees it, then face it.
+    void Near(string name, float dist, Vector2 prefer)
+    {
+        var go = Obj(name);
+        Vector3 c = Center(go);
+        var p = Player();
+        var cc = p.GetComponent<CharacterController>();
+        float eye = Camera.main.transform.position.y - (p.transform.position.y - cc.height / 2f + cc.center.y);
+        var dirs = new List<Vector2>();
+        if (prefer != Vector2.zero) dirs.Add(prefer.normalized);
+        for (int k = 0; k < 16; k++) { float a = k * 22.5f * Mathf.Deg2Rad; dirs.Add(new Vector2(Mathf.Sin(a), Mathf.Cos(a))); }
+        cc.enabled = false;
+        try
+        {
+            foreach (var d in dirs)
+            {
+                Vector3 xz = new Vector3(c.x + d.x * dist, 0f, c.z + d.y * dist);
+                float y;
+                if (!Ground(new Vector3(xz.x, c.y + 1.5f, xz.z), out y)) continue;
+                if (Mathf.Abs(y - c.y) > 2.5f) continue;
+                float r = cc.radius * 0.9f;
+                Vector3 b = new Vector3(xz.x, y + r + 0.1f, xz.z), t = new Vector3(xz.x, y + cc.height - r, xz.z);
+                if (Physics.CheckCapsule(b, t, r, SolidMask(), QueryTriggerInteraction.Ignore)) continue;
+                Vector3 e = new Vector3(xz.x, y + eye, xz.z);
+                RaycastHit h;
+                if (Physics.Raycast(e, c - e, out h, (c - e).magnitude + 1f, SolidMask(), QueryTriggerInteraction.Ignore) && !h.transform.IsChildOf(go.transform) && h.transform != go.transform) continue;
+                cc.enabled = true;
+                Place(new Vector3(xz.x, y, xz.z));
+                Face(c);
+                Debug.Log("lab: near " + name + " at " + p.transform.position + " looking " + p.transform.eulerAngles.y.ToString("0") + "/" + Camera.main.transform.localEulerAngles.x.ToString("0"));
+                return;
+            }
+        }
+        finally { cc.enabled = true; }
+        Debug.Log("lab: no spot near " + name);
+    }
+
+    // The enemy walks on a baked NavMesh: say whether it is there and the enemy is on it.
+    System.Collections.IEnumerator NavCheck()
+    {
+        yield return new WaitForSeconds(1f);
+        var tri = UnityEngine.AI.NavMesh.CalculateTriangulation();
+        Debug.Log("lab: navmesh triangles " + tri.indices.Length / 3);
+        foreach (var ag in Object.FindObjectsOfType<UnityEngine.AI.NavMeshAgent>())
+            Debug.Log("lab: agent " + ag.name + " on navmesh " + ag.isOnNavMesh + " at " + ag.transform.position);
+    }
+
+    static object Field(Component c, string f)
+    {
+        if (c == null) return null;
+        var fi = c.GetType().GetField(f, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        return fi != null ? fi.GetValue(c) : null;
+    }
+
+    static Component Comp(GameObject go, string type)
+    {
+        if (go == null) return null;
+        foreach (var mb in go.GetComponents<MonoBehaviour>()) if (mb != null && mb.GetType().Name == type) return mb;
+        return null;
+    }
+
+    void Trace()
+    {
+        if (!trace) return;
+        foreach (var k in TInput.down) Debug.Log("lab: press " + k + " t=" + Time.realtimeSinceStartup.ToString("0.00"));
+        if (TInput.down.Contains(KeyCode.Space)) yProbeEnd = Time.realtimeSinceStartup + 1.5f;
+        var p = InMainMenu() ? null : Player();
+        if (p != null && Time.realtimeSinceStartup < yProbeEnd)
+            Debug.Log("lab: jump y " + p.transform.position.y.ToString("0.000") + " grounded " + p.GetComponent<CharacterController>().isGrounded);
+        if (Time.realtimeSinceStartup < nextTrace) return;
+        nextTrace = Time.realtimeSinceStartup + 1f;
+        var sb = new System.Text.StringBuilder("lab: state t=" + Time.realtimeSinceStartup.ToString("0.0") + " scene " + UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+        if (p != null)
+        {
+            var fi = Comp(p.gameObject, "FPSInteractions");
+            sb.Append(" pos " + p.transform.position.ToString("F2") + " fantas " + Field(fi, "fantas") + " dead " + Field(fi, "dead") + " menu " + Field(fi, "menuop"));
+            var q = Field(fi, "questLine") as Text; if (q != null) sb.Append(" quest '" + q.text + "'");
+            var n = Field(fi, "narratorText") as Text; if (n != null) sb.Append(" says '" + (n.text.Length > 40 ? n.text.Substring(0, 40) : n.text) + "'");
+            var door = GameObject.Find("house/Doors/Door0");
+            if (door != null) sb.Append(" frontdoor open " + Field(Comp(door, "DoorRotationLite"), "open"));
+            var leb = GameObject.Find("Lebron");
+            if (leb != null)
+            {
+                var en = Comp(leb, "Enemy");
+                var ag = leb.GetComponent<UnityEngine.AI.NavMeshAgent>();
+                sb.Append(" ghost " + leb.transform.position.ToString("F1") + " cinematic " + Field(en, "cinematic") + " locked " + Field(en, "locked") + " stunned " + Field(en, "stunned") + " onmesh " + (ag != null && ag.isOnNavMesh));
+            }
+            else sb.Append(" ghost gone");
+        }
+        Debug.Log(sb.ToString());
     }
 }
