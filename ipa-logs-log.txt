@@ -1,0 +1,5 @@
+Xcode 16.4
+Build version 16F6
+xcodebuild exit 0
+** BUILD SUCCEEDED **
+-rw-r--r--  1 runner  staff  133958848 Dec  9 19:21 Thirstiest.ipa

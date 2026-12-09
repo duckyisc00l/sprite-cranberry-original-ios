@@ -1,0 +1,40 @@
+     32 Hidden/Post FX/Depth Of Field
+     20 Hidden/Internal-ODSWorldTexture
+     20 Hidden/Internal-DepthNormalsTexture
+     18 Hidden/Post FX/Screen Space Reflection
+     18 Hidden/Post FX/Motion Blur
+     18 Hidden/Post FX/Ambient Occlusion
+     16 Nature/Terrain/Diffuse
+     16 Hidden/VideoDecode
+     14 Standard (Specular setup)
+     14 Standard
+     12 Skybox/6 Sided
+     12 Hidden/TerrainEngine/Splatmap/Diffuse-AddPass
+     12 Hidden/TerrainEngine/PaintHeight
+     10 Hidden/TerrainEngine/Details/WavingDoublePass
+     10 Hidden/TerrainEngine/Details/Vertexlit
+     10 Hidden/Post FX/Builtin Debug Views
+      8 Nature/Terrain/Standard
+      8 Hidden/TerrainEngine/Splatmap/Standard-Base
+      8 Hidden/TerrainEngine/Splatmap/Diffuse-Base
+      8 Hidden/Post FX/Bloom
+      8 Hidden/Internal-ScreenSpaceShadows
+      6 StandardGlow
+      6 Nature/Tree Soft Occlusion Leaves
+      6 Legacy Shaders/VertexLit
+      6 Legacy Shaders/Diffuse
+      6 Hidden/TerrainEngine/TerrainLayerUtils
+      6 Hidden/TerrainEngine/Splatmap/Standard-BaseGen
+      6 Hidden/TerrainEngine/Splatmap/Standard-AddPass
+      6 Hidden/TerrainEngine/Details/BillboardWavingDoublePass
+      6 Hidden/Post FX/Eye Adaptation
+      6 Hidden/Internal-MotionVectors
+      6 Hidden/Internal-DebugPattern
+      4 Hidden/Post FX/Grain Generator
+      4 Hidden/Post FX/Fog
+      4 Hidden/Internal-UIRDefaultWorld
+      4 Hidden/Internal-UIRDefault
+      4 Hidden/Internal-GUITextureClipText
+      4 Hidden/Internal-GUITextureClip
+      4 Hidden/Internal-GUITextureBlit
+      4 Hidden/Internal-GUITexture

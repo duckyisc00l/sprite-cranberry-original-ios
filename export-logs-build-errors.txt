@@ -1,0 +1,132 @@
+24:[Licensing::Module] Error: Access token is unavailable; failed to update
+25-[Licensing::Client] Successfully updated license
+26-[Licensing::Client] Successfully resolved entitlement details
+27-[Licensing::Module] Serial number assigned to: "F4-JH8B-XEFD-84YN-M5Q4-XXXX"
+138:ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+139:ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+140:ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+141:ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+142:ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+143:ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+144-ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+145:FMOD failed to initialize the output device.: "Error initializing output device. " (60)
+146-Forced to initialize FMOD to to the device driver's system output rate 48000, this may impact performance and/or give inconsistent experiences compared to selected sample rate 48000
+147-ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+148:ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+149:ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+150:ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+151:ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+152:ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+153:ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+154-ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+155:FMOD failed to initialize the output device.: "Error initializing output device. " (60)
+156-FMOD initialized on nosound output
+157-[Subsystems] No new subsystems found in resolved package list.
+158-Package Manager log level set to [2]
+6130:[  86/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/WindowsGames/Include/C/Baselib_ErrorState.inl.h
+6131-[  87/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/WindowsGames/Include/C/Baselib_DynamicLibrary.inl.h
+6132-[  88/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/WindowsGames/Include/BaselibPlatformSpecificEnvironment.h
+6133-[  89/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/Windows/Include/C/Baselib_ThreadLocalStorage.inl.h
+6140:[  96/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/WebGL/Include/C/Baselib_ErrorState.inl.h
+6141-[  97/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/WebGL/Include/C/Baselib_DynamicLibrary.inl.h
+6142-[  98/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/WebGL/Include/BaselibPlatformSpecificEnvironment.h
+6143-[  99/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/VisionOS/Include/C/Baselib_ThreadLocalStorage.inl.h
+6145:[ 101/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/Windows/Include/C/Baselib_ErrorState.inl.h
+6146-[ 102/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/bdwgc/extra/Mac_files/datastart.c
+6147-[ 103/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/Windows/Include/BaselibPlatformSpecificEnvironment.h
+6148-[ 104/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/VisionOS/Include/BaselibPlatformSpecificEnvironment.h
+6170:[ 126/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/IOS/Include/C/Baselib_ErrorState.inl.h
+6171-[ 127/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/IOS/Include/C/Baselib_DynamicLibrary.inl.h
+6172-[ 128/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/IOS/Include/BaselibPlatformSpecificEnvironment.h
+6173-[ 129/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/EmbeddedLinux/Include/C/Baselib_ThreadLocalStorage.inl.h
+6175:[ 131/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/EmbeddedLinux/Include/C/Baselib_ErrorState.inl.h
+6176:[ 132/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/VisionOS/Include/C/Baselib_ErrorState.inl.h
+6177-[ 133/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/VisionOS/Include/C/Baselib_DynamicLibrary.inl.h
+6178-[ 134/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/Android/Include/C/Baselib_ThreadLocalStorage.inl.h
+6179-[ 135/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/UniversalWindows/Include/C/Baselib_ThreadLocalStorage.inl.h
+6180:[ 136/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/Android/Include/C/Baselib_ErrorState.inl.h
+6181-[ 137/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/Android/Include/C/Baselib_DynamicLibrary.inl.h
+6182-[ 138/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/Android/Include/BaselibPlatformSpecificEnvironment.h
+6183-[ 139/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Include/C/Baselib_WakeupFallbackStrategy.h
+6191:[ 147/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/UniversalWindows/Include/C/Baselib_ErrorState.inl.h
+6192-[ 148/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/UniversalWindows/Include/C/Baselib_DynamicLibrary.inl.h
+6193-[ 149/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/UniversalWindows/Include/BaselibPlatformSpecificEnvironment.h
+6194-[ 150/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/Tvos/Include/C/Baselib_ThreadLocalStorage.inl.h
+6201:[ 157/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/OSX/Include/C/Baselib_ErrorState.inl.h
+6202-[ 158/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/OSX/Include/C/Baselib_DynamicLibrary.inl.h
+6203-[ 159/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/OSX/Include/BaselibPlatformSpecificEnvironment.h
+6204-[ 160/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/Linux/Include/C/Baselib_ThreadLocalStorage.inl.h
+6206:[ 162/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/Linux/Include/C/Baselib_ErrorState.inl.h
+6207-[ 163/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/Tvos/Include/C/Baselib_DynamicLibrary.inl.h
+6208-[ 164/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/IOS/Include/C/Baselib_ThreadLocalStorage.inl.h
+6209-[ 165/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/OSX/Include/C/Baselib_ThreadLocalStorage.inl.h
+6275:[ 231/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/os/c-api/Error.cpp
+6276:[ 232/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/os/c-api/Error-c-api.h
+6277-[ 233/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/os/c-api/Environment.cpp
+6278-[ 234/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/gc/WriteBarrier.cpp
+6279-[ 235/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/os/c-api/Directory.cpp
+6406:[ 362/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Platforms/Tvos/Include/C/Baselib_ErrorState.inl.h
+6407-[ 363/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Include/C/Baselib_Debug.h
+6408-[ 364/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Include/C/Baselib_SystemFutex.h
+6409-[ 365/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Include/C/Baselib_NetworkAddress.h
+6415:[ 371/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Include/C/Baselib_ErrorCode.h
+6416-[ 372/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/build/deploy_x86_64/Unity.Options.pdb
+6417-[ 373/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/build/deploy_x86_64/Unity.Linker.Api.pdb
+6418-[ 374/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/build/deploy_x86_64/Unity.Options.dll
+6512:[ 468/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Include/C/Baselib_ErrorState.h
+6513-[ 469/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Include/C/Baselib_RegisteredNetwork.h
+6514-[ 470/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/baselib/Include/C/Baselib_ReentrantLock.h
+6515-[ 471/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/build/deploy_x86_64/System.ValueTuple.dll
+7422:[1378/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/os/Error.h
+7423:[1379/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/os/ErrorCodes.h
+7424:[1380/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/os/Error.cpp
+7425-[1381/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/os/Environment.h
+7426-[1382/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/os/Encoding.h
+7427-[1383/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/os/FastReaderReaderWriterLockImpl.h
+7655:[1611/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/icalls/mscorlib/System/Exception.h
+7656-[1612/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/icalls/mscorlib/Mono/SafeStringMarshal.h
+7657-[1613/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/icalls/mscorlib/System/Object.cpp
+7658-[1614/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/icalls/mscorlib/System/NumberFormatter.h
+7688:[1644/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/icalls/mscorlib/System/Exception.cpp
+7689-[1645/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/icalls/mscorlib/System.Threading/WaitHandle.cpp
+7690-[1646/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/icalls/mscorlib/System.Threading/WaitHandle.h
+7691-[1647/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/icalls/mscorlib/System.Threading/Monitor.cpp
+7709:[1665/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/vm/Exception.h
+7710:[1666/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/vm/Exception.cpp
+7711-[1667/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/vm/Event.cpp
+7712-[1668/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/vm/Enum.h
+7713-[1669/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/os/ThreadLocalValue.h
+7883:[1839/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/utils/Exception.h
+7884-[1840/2576  1s] CopyFiles build/iOS/Libraries/libiPhone-lib.a
+7885-[1841/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/mono/mono/utils/lock-free-alloc.h
+7886-[1842/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/mono/mono/utils/mach-support.h
+7907:[1863/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/utils/ExceptionSupportStack.h
+7908-[1864/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/utils/Il2CppError.cpp
+7909-[1865/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/pch/pch-cpp.hpp
+7910-[1866/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/utils/Environment.h
+7911:[1867/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/utils/Exception.cpp
+7912-[1868/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/utils/Functional.h
+7913-[1869/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/utils/Environment.cpp
+7914-[1870/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/metadata/ArrayMetadata.cpp
+7978:[1934/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/os/Posix/Error.cpp
+7979:[1935/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/os/Posix/Error.h
+7980-[1936/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/os/Posix/LastError.cpp
+7981-[1937/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/os/Posix/Environment.cpp
+7982-[1938/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/os/c-api/il2cpp-config-platforms.h
+8089:[2045/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/mono/mono/metadata/w32error-unix.c
+8090-[2046/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/mono/mono/metadata/w32event-unix.c
+8091-[2047/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/mono/mono/metadata/w32event-win32.c
+8092:[2048/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/mono/mono/metadata/w32error.h
+8093-[2049/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/mono/mono/metadata/w32file-win32-internals.h
+8094-[2050/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/mono/mono/metadata/unity-liveness.c
+8095-[2051/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/mono/mono/utils/mono-sigcontext.h
+8100:[2056/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/mono/mono/metadata/w32error-win32.c
+8101-[2057/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/icalls/mscorlib/System.Reflection/RuntimeEventInfo.h
+8102-[2058/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/icalls/mscorlib/System.Reflection/RuntimeEventInfo.cpp
+8103-[2059/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/libil2cpp/icalls/mscorlib/System.Reflection/RuntimeAssembly.cpp
+8178:[2134/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/mono/mono/utils/mono-error.h
+8179:[2135/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/mono/mono/utils/mono-error.c
+8180:[2136/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/mono/mono/utils/mono-error-internals.h
+8181-[2137/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/mono/mono/utils/mono-mmap-windows-internals.h
+8182-[2138/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/mono/mono/utils/mono-embed.h
+8183-[2139/2576  0s] CopyFiles build/iOS/Il2CppOutputProject/IL2CPP/external/mono/mono/utils/mono-dl.h
